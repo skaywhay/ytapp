@@ -1,7 +1,7 @@
 # YT Deck
 
 <p align="center">
-  <strong>Universal media downloader & stream processor for 1800+ platforms, powered by yt-dlp, FFmpeg, and Google Material Design 3 (Material You).</strong>
+  <strong>Universal media downloader & stream processor for 1800+ platforms, powered by yt-dlp and FFmpeg in a studio-grade desktop workspace.</strong>
 </p>
 
 <p align="center">
@@ -12,15 +12,13 @@
   <a href="https://github.com/skaywhay/ytapp/releases"><img src="https://img.shields.io/github/v/release/skaywhay/ytapp?style=flat-square&label=Release" alt="Release Version"></a>
   <a href="https://github.com/skaywhay/ytapp/releases"><img src="https://img.shields.io/github/downloads/skaywhay/ytapp/total?style=flat-square&label=Downloads" alt="Downloads"></a>
   <a href="https://github.com/skaywhay/ytapp/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/skaywhay/ytapp/release.yml?branch=main&style=flat-square&label=Build" alt="CI Build Status"></a>
-  <a href="https://m3.material.io"><img src="https://img.shields.io/badge/UI-Material%20Design%203-6750A4?style=flat-square" alt="Material Design 3"></a>
-  <a href="https://m3.material.io/styles/color/the-color-system/tokens"><img src="https://img.shields.io/badge/Theming-Monet%20Palette%20Engine-006A60?style=flat-square" alt="Monet Palette"></a>
-  <a href="https://github.com/yt-dlp/yt-dlp"><img src="https://img.shields.io/badge/Core-yt--dlp%20%7C%20FFmpeg-FF0000?style=flat-square" alt="yt-dlp FFmpeg"></a>
+  <a href="https://github.com/yt-dlp/yt-dlp"><img src="https://img.shields.io/badge/Core-yt--dlp%20%7C%20FFmpeg-cf2e32?style=flat-square" alt="yt-dlp FFmpeg"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20Personal-blue?style=flat-square" alt="License"></a>
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/en/hero_preview.png" alt="YT Deck Desktop Interface (Material Design 3 Expressive, Crimson Monet Palette)" width="950">
+  <img src="assets/screenshots/en/hero_preview.png" alt="YT Deck Desktop Interface (Studio Graphite Dark, Signal Red Accent)" width="950">
 </p>
 
 ---
@@ -29,24 +27,23 @@
 
 **YT Deck** is a high-performance Windows desktop application designed to download, convert, and process media streams from over **1800+ supported platforms** — including YouTube, VK Video, Rutube, TikTok, Twitch, Reddit, X (Twitter), Vimeo, and SoundCloud.
 
-Engineered with **yt-dlp** and **FFmpeg**, YT Deck runs inside a responsive native Microsoft Edge WebView2 runtime. It brings a refined **Google Material Design 3 (Material You / Expressive)** design system with dynamic Monet color palettes, ambient decorative shapes, byte-range network trimming, and an interactive queue manager.
+Engineered with **yt-dlp** and **FFmpeg**, YT Deck runs inside a responsive native Microsoft Edge WebView2 runtime. It features a focused **Studio Graphite** desktop workspace with neutral surfaces, WCAG AA calibrated accent themes, a monospace signal path readout, byte-range network trimming, and an interactive queue manager.
 
 ---
 
-## What's New in v2.6.0
+## What's New in v2.7.0
 
-* **Universal Media Engine (1800+ Sites):** Automatic platform detection with live vector Assist Chips for YouTube, VK Video, Rutube, TikTok, Twitch, Reddit, X, Vimeo, SoundCloud, and 1000+ others.
-* **Intelligent Stream Selector:** Differentiates split DASH streams (video without audio + audio) from unified progressive MP4 and HLS (m3u8) streams to prevent unnecessary re-encoding cycles.
-* **Byte-Range Trimming (HTTP Range):** When trimming fragments, YT Deck requests only the selected timecode byte slices from the server, saving gigabytes of bandwidth and minutes of download time.
-* **Realtime FFmpeg Feedback:** Live parsing of FFmpeg `-progress pipe:1` eliminating stalls and giving precise transcoding timecodes.
-* **M3 Expressive Redesign:** Floating ambient Monet orbs, geometric depth patterns, continuous segmented button controls, and harmonized 48px/52px touch targets.
-* **Security Hardening:** Strict release domain whitelisting, SHA-256 executable integrity validation, WebSocket origin restrictions, and automatic shadow cookie cleanup.
+* **Studio Graphite Redesign (Desktop Shell & Installer):** Rebuilt the main interface and Windows setup wizard around a clean 240px sidebar + fluid workspace layout, neutral Graphite Dark & Light ramps, unified 16px stroke iconography, and IBM Plex Sans + JetBrains Mono typography with `tabular-nums`.
+* **Signal Path Readout & Tactile Trim Timeline:** Live monospace signal path summary (`MP4 · Video + Audio · ...`), tick-marked dual-handle range timeline, and synchronized HH:MM:SS timecode controls.
+* **Calibrated Accents & Live System Theme:** 8 WCAG AA compliant studio accent themes (default Signal Red) with automatic OS dark/light theme synchronization.
+* **Queue Telemetry Grid:** 4-card real-time summary (Active, Speed, Queued, Completed) alongside clean row-level progress, ETA, and priority controls.
+* **Universal Media Engine (1800+ Sites):** Automatic platform detection, intelligent DASH/HLS/progressive stream selection, true HTTP byte-range trimming, and realtime FFmpeg progress.
 
 ---
 
 ## Comparison Matrix
 
-| Feature | YT Deck v2.6.0 | 4K Video Downloader | Web Services (Cobalt / SaveFrom) |
+| Feature | YT Deck v2.7.0 | 4K Video Downloader | Web Services (Cobalt / SaveFrom) |
 | :--- | :--- | :--- | :--- |
 | **Supported Platforms** | **1800+ (YouTube, VK, Rutube, TikTok, Twitch, etc.)** | YouTube & limited popular sites | Limited / unstable |
 | **Ads & Telemetry** | **None (0% telemetry, clean open-source)** | Commercial popups and upsell banners | Aggressive ads, popups, and redirects |
@@ -74,22 +71,22 @@ Concurrent stream downloads with real-time speed metrics, remaining size counter
   <img src="assets/screenshots/en/queue_manager.png" alt="Queue Manager with Multi-Stream Bandwidth Orchestration" width="900">
 </p>
 
-### Material You & Monet Palette Personalization
-Built on Google Material Design 3 guidelines with 7 accent palettes (YouTube Crimson, Sunset Amber, Ocean Azure, Emerald Forest, Electric Violet, Sunset Rose, and Mint Teal) with full Dark / Light / System theme support.
+### Studio Themes & Accent Calibration
+Clean Dark, Light, and System theme modes paired with 8 WCAG AA calibrated accent palettes (Crimson, Amber, Azure, Emerald, Violet, Rose, Teal, and Graphite) while keeping workspace surfaces neutral.
 
 <p align="center">
-  <img src="assets/screenshots/en/settings_monet.png" alt="Settings View with Monet Dynamic Color Swatches" width="900">
+  <img src="assets/screenshots/en/settings_monet.png" alt="Settings View with Studio Accent Swatches" width="900">
 </p>
 
 ---
 
 ## Core Capabilities
 
-### Material Design 3 & Monet Engine
-- **M3 Navigation Rail / Tabs**: Instant navigation between the primary Deck workspace, Queue Manager, and Settings view.
-- **7 Dynamic Monet Accent Palettes**: YouTube Crimson, Sunset Amber, Ocean Azure, Emerald Forest, Electric Violet, Sunset Rose, and Mint Teal.
-- **Ambient Decorative Shapes**: Subtle blurred gradient orbs with gentle floating animations and geometric dot grid depth.
-- **System Theme Synchronization**: Dynamic switching between Dark, Light, and System modes with WCAG AA compliant contrast ratios.
+### Studio Graphite Workspace
+- **Desktop Sidebar Navigation**: Instant switching between the Deck workspace, Queue Manager, and Settings without visual clutter.
+- **8 Studio Accent Palettes**: Calibrated for WCAG AA contrast on both dark and light neutral graphite surfaces.
+- **Monospace Telemetry**: Signal path readout, timecodes, bitrate, speed, and ETA rendered in `JetBrains Mono` with `tabular-nums`.
+- **Live System Theme Sync**: Automatic switching between Dark, Light, and System modes following OS preferences.
 
 ### Media Engine & Stream Processing
 - **1800+ Platforms**: Universal extraction with instant visual feedback and dynamic assist chips.
@@ -112,7 +109,7 @@ Built on Google Material Design 3 guidelines with 7 accent palettes (YouTube Cri
 
 - **Backend**: Python 3.10+, Flask, Flask-SocketIO, Simple-WebSocket
 - **Engine**: yt-dlp, FFmpeg, curl-cffi, QuickJS
-- **Frontend**: Vanilla JavaScript (ES6+), Modern CSS3 Tokens, Material Design 3 Expressive
+- **Frontend**: Vanilla JavaScript (ES6+), Modern CSS3 Tokens, Studio Graphite UI
 - **Desktop Runtime**: PyWebView (Microsoft Edge WebView2)
 
 ---

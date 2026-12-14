@@ -124,7 +124,7 @@ if sys.platform == 'darwin':
         bundle_identifier='com.ytdeck.app',
         info_plist={
             'NSHighResolutionCapable': 'True',
-            'CFBundleShortVersionString': '2.6.0',
+            'CFBundleShortVersionString': '2.7.0',
             'CFBundleName': 'YT Deck',
         },
     )

@@ -22,7 +22,7 @@ else:
 PROJECT_ROOT = os.path.abspath(os.path.join(INSTALLER_DIR, ".."))
 
 
-INSTALLER_VERSION = "2.6.0"
+INSTALLER_VERSION = "2.7.0"
 
 
 def get_default_target_dir():
@@ -106,7 +106,7 @@ def create_windows_shortcut(target_exe, shortcut_path, icon_path=None, descripti
         print(f"Error creating shortcut {shortcut_path}: {e}")
 
 
-def register_in_windows_uninstall(target_dir, exe_path, uninstaller_path, version="2.5.2"):
+def register_in_windows_uninstall(target_dir, exe_path, uninstaller_path, version=INSTALLER_VERSION):
     """
     Registers the application in Windows Registry (HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall)
     so it appears in Windows 10/11 Settings -> Apps & features with official icon and uninstaller.

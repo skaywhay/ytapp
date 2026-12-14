@@ -1,7 +1,7 @@
 # YT Deck
 
 <p align="center">
-  <strong>Универсальный медиа-комбайн для загрузки и обработки видео/аудио с 1800+ платформ на базе yt-dlp, FFmpeg и Google Material Design 3 (Material You).</strong>
+  <strong>Универсальный медиа-комбайн для загрузки и обработки видео/аудио с 1800+ платформ на базе yt-dlp и FFmpeg в точном студийном интерфейсе.</strong>
 </p>
 
 <p align="center">
@@ -12,15 +12,13 @@
   <a href="https://github.com/skaywhay/ytapp/releases"><img src="https://img.shields.io/github/v/release/skaywhay/ytapp?style=flat-square&label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7" alt="Версия релиза"></a>
   <a href="https://github.com/skaywhay/ytapp/releases"><img src="https://img.shields.io/github/downloads/skaywhay/ytapp/total?style=flat-square&label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" alt="Скачивания"></a>
   <a href="https://github.com/skaywhay/ytapp/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/skaywhay/ytapp/release.yml?branch=main&style=flat-square&label=%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0" alt="Статус CI"></a>
-  <a href="https://m3.material.io"><img src="https://img.shields.io/badge/UI-Material%20Design%203-6750A4?style=flat-square" alt="Material Design 3"></a>
-  <a href="https://m3.material.io/styles/color/the-color-system/tokens"><img src="https://img.shields.io/badge/Theming-Monet%20Palette%20Engine-006A60?style=flat-square" alt="Monet Palette"></a>
-  <a href="https://github.com/yt-dlp/yt-dlp"><img src="https://img.shields.io/badge/Core-yt--dlp%20%7C%20FFmpeg-FF0000?style=flat-square" alt="yt-dlp FFmpeg"></a>
+  <a href="https://github.com/yt-dlp/yt-dlp"><img src="https://img.shields.io/badge/Core-yt--dlp%20%7C%20FFmpeg-cf2e32?style=flat-square" alt="yt-dlp FFmpeg"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20Personal-blue?style=flat-square" alt="License"></a>
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/ru/hero_preview.png" alt="Интерфейс YT Deck (Material Design 3 Expressive, палитра YouTube Crimson)" width="950">
+  <img src="assets/screenshots/ru/hero_preview.png" alt="Интерфейс YT Deck (Studio Graphite Dark, акцент Signal Red)" width="950">
 </p>
 
 ---
@@ -29,24 +27,23 @@
 
 **YT Deck** — быстрое, надёжное и отзывчивое Windows-приложение для скачивания, конвертации и обработки медиапотоков с более чем **1800+ платформ** — включая YouTube, VK Видео, Rutube, TikTok, Twitch, Reddit, X (Twitter), Vimeo и SoundCloud.
 
-Приложение построено на базе **yt-dlp** и **FFmpeg** в нативном контейнере Microsoft Edge WebView2. Интерфейс выполнен в премиальном стиле **Google Material Design 3 (Material You / Expressive)** с динамическими палитрами Monet, атмосферными фоновыми фигурами, точной диапазонной загрузкой фрагментов и диспетчером очереди.
+Приложение построено на базе **yt-dlp** и **FFmpeg** в нативном контейнере Microsoft Edge WebView2. Интерфейс пересобран в сдержанном студийном стиле **Studio Graphite** с нейтральными поверхностями, откалиброванными по WCAG AA акцентами, строкой тракта сигнала, диапазонной обрезкой по таймкодам и диспетчером очереди.
 
 ---
 
-## Что нового в версии 2.6.0
+## Что нового в версии 2.7.0
 
-* **Мультиплатформенность (1800+ сервисов):** Автоматическое определение источника ссылки и динамические M3 Assist Chips с векторными логотипами (YouTube, VK Видео, Rutube, TikTok, Twitch, Reddit, X, Vimeo, SoundCloud и др.).
-* **Адаптивный селектор стримов:** Разделение потоков: для раздельных дорожек (DASH) используется склейка, а для цельных progressive MP4 и HLS (m3u8) потоков исключены лишние циклы перекодирования.
-* **Настоящая диапазонная обрезка (Byte-Range Trimming):** При обрезке фрагмента скачиваются только байты выбранного диапазона по HTTP Range — больше не нужно выкачивать многогигабайтный файл целиком.
-* **Информативный прогресс FFmpeg:** Считывание вывода `-progress pipe:1` устраняет «залипание на 99%» и отображает реальный таймкод конвертации в UI.
-* **Редизайн M3 Expressive:** Мягкие левитирующие сферы Monet в фоне, точечная геометрическая сетка глубины, бесшовные Segmented Tabs пресетов и эргономичные кнопки действия 48/52px.
-* **Усиленная безопасность:** Белый список доменов для обновлений, сверка SHA-256 хеша перед запуском, ограничение CORS-источников WebSocket и гарантированная очистка теневых cookie.
+* **Студийный редизайн (приложение и инсталлятор):** Новая десктопная оболочка с левым сайдбаром 240px и гибкой рабочей областью, графитовая тёмная и светлая темы, единая 16px-иконография, типографика IBM Plex Sans + JetBrains Mono с `tabular-nums`.
+* **Индикация тракта и шкала обрезки:** Моноширинная строка тракта (`Тракт MP4 · ...`), тактильная шкала обрезки с делениями и синхронизированные поля таймкодов `ЧЧ:ММ:СС`.
+* **Откалиброванные акценты и живая системная тема:** 8 студийных акцентов с контрастностью WCAG AA (по умолчанию Signal Red) и автоматическое переключение темы вслед за системой.
+* **Телеметрия очереди:** 4-карточная сводка (Активно, Скорость, В очереди, Готово) и компактные строки задач с прогрессом, ETA и приоритетами.
+* **Универсальный медиадвижок (1800+ сервисов):** Автоопределение платформы, умный выбор потоков DASH/HLS/progressive, диапазонная обрезка по HTTP Range и точный прогресс FFmpeg.
 
 ---
 
 ## Сравнение с альтернативами
 
-| Возможность | YT Deck v2.6.0 | 4K Video Downloader | Веб-сервисы (Cobalt / SaveFrom) |
+| Возможность | YT Deck v2.7.0 | 4K Video Downloader | Веб-сервисы (Cobalt / SaveFrom) |
 | :--- | :--- | :--- | :--- |
 | **Поддерживаемые сайты** | **1800+ (YouTube, VK, Rutube, TikTok, Twitch и др.)** | YouTube и несколько базовых сайтов | Ограниченно / нестабильно |
 | **Реклама и спам** | **Нет (0% телеметрии, чистый Open Source)** | Навязчивые баннеры и платные апсейлы | Агрессивная реклама, попапы и редиректы |
@@ -74,22 +71,22 @@
   <img src="assets/screenshots/ru/queue_manager.png" alt="Диспетчер очереди задач с балансировкой скорости" width="900">
 </p>
 
-### Персонализация Material You и палитры Monet
-Интерфейс адаптирован под рекомендации Google Material Design 3 с 7 динамическими акцентными палитрами (YouTube Crimson, Sunset Amber, Ocean Azure, Emerald Forest, Electric Violet, Sunset Rose и Mint Teal), а также поддержкой Тёмной, Светлой и Автоматической системной тем.
+### Студийные темы и настройка акцента
+Тёмная, светлая и системная темы с 8 откалиброванными по WCAG AA акцентами (Красный, Янтарный, Лазурный, Изумрудный, Фиолетовый, Розовый, Бирюзовый, Графит) при сохранении нейтральных рабочих поверхностей.
 
 <p align="center">
-  <img src="assets/screenshots/ru/settings_monet.png" alt="Настройки темы и акцентных палитр Monet" width="900">
+  <img src="assets/screenshots/ru/settings_monet.png" alt="Настройки темы и студийных акцентов" width="900">
 </p>
 
 ---
 
 ## Возможности
 
-### Material Design 3 и палитры Monet
-- **M3 Navigation Rail / Tabs**: Быстрое переключение между основным экраном Deck, менеджером очереди и разделом настроек.
-- **7 динамических акцентных палитр Monet**: YouTube Crimson, Sunset Amber, Ocean Azure, Emerald Forest, Electric Violet, Sunset Rose и Mint Teal.
-- **Атмосферный фон (Ambient Backdrop)**: Мягкие размытые градиентные сферы с плавной анимацией и точечная сетка глубины.
-- **Синхронизация тем**: Тёмная, Светлая и Системная темы с поддержкой тонального возвышения поверхностей и контрастности по стандарту WCAG AA.
+### Интерфейс Studio Graphite
+- **Десктопный сайдбар**: Быстрое переключение между Загрузкой, Очередью и Настройками без визуального шума.
+- **8 студийных акцентов**: Контрастность WCAG AA на тёмной и светлой графитовых поверхностях.
+- **Моноширинная телеметрия**: Тракт сигнала, таймкоды, скорость и ETA выводятся в `JetBrains Mono` с `tabular-nums`.
+- **Синхронизация с темой ОС**: Автоматическое переключение тёмной и светлой темы по системной настройке.
 
 ### Медиадвижок и загрузка
 - **1800+ платформ**: Универсальный парсинг с мгновенным определением платформы и красивыми чипами источников.
@@ -112,7 +109,7 @@
 
 - **Бэкенд**: Python 3.10+, Flask, Flask-SocketIO, Simple-WebSocket
 - **Движок**: yt-dlp, FFmpeg, curl-cffi, QuickJS
-- **Фронтенд**: Чистый JavaScript (ES6+), современные CSS3 Tokens, Material Design 3 Expressive
+- **Фронтенд**: Чистый JavaScript (ES6+), современные CSS3 Tokens, Studio Graphite UI
 - **Десктопный рантайм**: PyWebView (Microsoft Edge WebView2)
 
 ---
