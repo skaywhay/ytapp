@@ -102,7 +102,7 @@ def run_app():
             width=1160,
             height=860,
             min_size=(900, 660),
-            background_color="#09090b",
+            background_color="#141415",
             text_select=True,
             zoomable=True,
         )

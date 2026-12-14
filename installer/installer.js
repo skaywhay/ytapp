@@ -58,9 +58,9 @@ window.onInstallationFinished = function(success, errorMsg) {
   if (success) {
     showStep(stepFinished);
     if (isUpdate) {
-      if (stepFinishedTitle) stepFinishedTitle.textContent = 'Обновление завершено!';
-      if (stepFinishedDesc) stepFinishedDesc.textContent = `Приложение YT Deck успешно обновлено до версии ${targetVersion} и готово к работе.`;
-      if (optLaunchText) optLaunchText.textContent = 'Запустить обновлённый YT Deck прямо сейчас';
+      if (stepFinishedTitle) stepFinishedTitle.textContent = 'Обновление завершено';
+      if (stepFinishedDesc) stepFinishedDesc.textContent = `YT Deck обновлён до версии ${targetVersion} и готов к запуску`;
+      if (optLaunchText) optLaunchText.textContent = 'Запустить обновлённый YT Deck';
     }
     if (cancelBtn) {
       cancelBtn.hidden = true;
@@ -104,7 +104,7 @@ window.addEventListener('pywebviewready', async () => {
 
       document.title = 'Обновление YT Deck';
       if (brandVersionLabel) {
-        brandVersionLabel.textContent = `Версия ${targetVersion} (обновление)`;
+        brandVersionLabel.textContent = `v${targetVersion} (обновление)`;
       }
 
       if (targetPathInput) targetPathInput.value = existing.path || defaultPath;

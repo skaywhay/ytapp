@@ -3,34 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Установка YT Deck</title>
   <link rel="stylesheet" href="installer.css">
 </head>
 <body class="theme-dark">
   <div class="installer-shell">
-    <!-- Header with Branding -->
     <header class="installer-header">
-      <div class="brand-logo">
-        <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
-          <rect width="48" height="48" rx="12" fill="var(--md-primary)"/>
-          <path d="M16 14L36 24L16 34V14Z" fill="var(--md-on-primary)"/>
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M12 8v7" />
+          <path d="M9 12l3 3 3-3" />
         </svg>
       </div>
       <div class="brand-text">
         <h1 class="brand-title">YT Deck</h1>
-        <span id="brand-version-label" class="brand-version">Версия 2.6.0</span>
+        <span id="brand-version-label" class="brand-version">v2.6.0</span>
       </div>
     </header>
 
-    <!-- Main Content Stage -->
     <main class="installer-main">
-      
+
       <!-- STEP 1: OPTIONS -->
       <section id="step-options" class="installer-step active">
-        <!-- Existing installation banner (shown only if previous install detected) -->
         <div id="existing-install-banner" class="m3-card existing-banner" style="display: none;" hidden>
-          <div class="existing-banner-icon">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="existing-banner-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
           </div>
@@ -42,7 +41,7 @@
 
         <div class="step-headline">
           <h2 id="step-options-title">Установка приложения</h2>
-          <p id="step-options-desc" class="step-desc">YT Deck — быстрый и современный загрузчик видео и аудио с YouTube.</p>
+          <p id="step-options-desc" class="step-desc">Загрузка и обрезка видео и аудио с 1800+ платформ на базе yt-dlp и FFmpeg</p>
         </div>
 
         <div class="m3-card config-card">
@@ -50,34 +49,30 @@
           <div class="path-picker-row">
             <input type="text" id="target-path" class="m3-input" spellcheck="false" autocomplete="off" />
             <button type="button" id="browse-btn" class="m3-btn m3-btn--outlined">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
               </svg>
-              <span>Обзор...</span>
+              <span>Обзор</span>
             </button>
           </div>
-          <span id="target-path-hint" class="path-hint">Установка выполняется для текущего пользователя без необходимости прав администратора.</span>
+          <span id="target-path-hint" class="path-hint">Установка выполняется для текущего пользователя без прав администратора</span>
         </div>
 
         <div class="options-group">
           <label class="m3-checkbox-label">
             <input type="checkbox" id="opt-ffmpeg" checked />
-            <span class="m3-checkbox-custom"></span>
-            <span id="opt-ffmpeg-text" class="checkbox-text">Установить медиаконвертер FFmpeg (для склейки видео 1080p, 4K и звука)</span>
+            <span id="opt-ffmpeg-text" class="checkbox-text">Установить FFmpeg (для склейки видео 1080p, 4K и звука)</span>
           </label>
           <label class="m3-checkbox-label">
             <input type="checkbox" id="opt-desktop" checked />
-            <span class="m3-checkbox-custom"></span>
             <span id="opt-desktop-text" class="checkbox-text">Создать ярлык на рабочем столе</span>
           </label>
           <label class="m3-checkbox-label">
             <input type="checkbox" id="opt-startmenu" checked />
-            <span class="m3-checkbox-custom"></span>
             <span id="opt-startmenu-text" class="checkbox-text">Добавить в меню «Пуск» Windows</span>
           </label>
           <label class="m3-checkbox-label">
             <input type="checkbox" id="opt-register" checked />
-            <span class="m3-checkbox-custom"></span>
             <span id="opt-register-text" class="checkbox-text">Зарегистрировать в списке установленных программ Windows</span>
           </label>
         </div>
@@ -86,8 +81,8 @@
       <!-- STEP 2: INSTALLING / PROGRESS -->
       <section id="step-progress" class="installer-step">
         <div class="step-headline">
-          <h2 id="step-progress-title">Идёт установка...</h2>
-          <p id="step-progress-desc" class="step-desc">Пожалуйста, подождите, пока необходимые файлы копируются в систему.</p>
+          <h2 id="step-progress-title">Установка файлов</h2>
+          <p id="step-progress-desc" class="step-desc">Подождите, пока файлы копируются в целевую папку</p>
         </div>
 
         <div class="progress-container">
@@ -95,7 +90,7 @@
             <div id="progress-bar-fill" class="progress-fill" style="width: 0%;"></div>
           </div>
           <div class="progress-meta">
-            <span id="progress-status-text" class="status-text">Инициализация...</span>
+            <span id="progress-status-text" class="status-text">Подготовка…</span>
             <span id="progress-percent-text" class="percent-text">0%</span>
           </div>
         </div>
@@ -103,29 +98,27 @@
 
       <!-- STEP 3: FINISHED -->
       <section id="step-finished" class="installer-step">
-        <div class="success-mark">
-          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
-            <circle cx="32" cy="32" r="30" stroke="var(--md-primary)" stroke-width="4"/>
-            <path d="M20 33L28 41L44 23" stroke="var(--md-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <div class="success-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="8.5 12.5 11 15 16 9.5"/>
           </svg>
         </div>
         <div class="step-headline text-center">
-          <h2 id="step-finished-title">Установка завершена!</h2>
-          <p id="step-finished-desc" class="step-desc">Приложение YT Deck готово к использованию.</p>
+          <h2 id="step-finished-title">Установка завершена</h2>
+          <p id="step-finished-desc" class="step-desc">Приложение YT Deck готово к запуску</p>
         </div>
 
         <div class="finish-options">
           <label class="m3-checkbox-label center-label">
             <input type="checkbox" id="opt-launch" checked />
-            <span class="m3-checkbox-custom"></span>
-            <span id="opt-launch-text" class="checkbox-text">Запустить YT Deck прямо сейчас</span>
+            <span id="opt-launch-text" class="checkbox-text">Запустить YT Deck после закрытия</span>
           </label>
         </div>
       </section>
 
     </main>
 
-    <!-- Footer Action Buttons -->
     <footer class="installer-footer">
       <button type="button" id="cancel-btn" class="m3-btn m3-btn--text">Отмена</button>
       <div class="footer-spacer"></div>

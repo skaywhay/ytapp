@@ -348,20 +348,20 @@ pause
                 desktop_dir = Path.home() / "Desktop"
                 if desktop_dir.is_dir():
                     desktop_lnk = str(desktop_dir / "YT Deck.lnk")
-                    create_windows_shortcut(dest_exe, desktop_lnk, dest_icon, "YT Deck — Загрузчик YouTube")
+                    create_windows_shortcut(dest_exe, desktop_lnk, dest_icon, "YT Deck")
 
             if create_startmenu:
                 appdata = os.environ.get("APPDATA") or str(Path.home() / "AppData" / "Roaming")
                 programs_dir = Path(appdata) / "Microsoft" / "Windows" / "Start Menu" / "Programs"
                 if programs_dir.is_dir():
                     start_lnk = str(programs_dir / "YT Deck.lnk")
-                    create_windows_shortcut(dest_exe, start_lnk, dest_icon, "YT Deck — Загрузчик YouTube")
+                    create_windows_shortcut(dest_exe, start_lnk, dest_icon, "YT Deck")
 
             if register_app:
                 self._set_progress(90, f"{verb} сведений о версии в Windows...")
                 register_in_windows_uninstall(target_dir, dest_exe, uninstaller_cmd, version=INSTALLER_VERSION)
 
-            self._set_progress(100, f"{verb} успешно завершено!" if is_update else "Установка успешно завершена!")
+            self._set_progress(100, f"{verb} завершено" if is_update else "Установка завершена")
             time.sleep(0.4)
             self._notify_finished(True)
         except Exception as e:
@@ -421,7 +421,7 @@ def run_installer():
         width=680,
         height=520,
         resizable=False,
-        background_color="#141218",
+        background_color="#141415",
         text_select=False,
     )
     window_holder[0] = window

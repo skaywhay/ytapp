@@ -123,7 +123,7 @@ const settingsExpertModeSwitch = $('settings-expert-mode-switch');
 const settingsPrefCodec = $('settings-pref-codec');
 const settingsPrefContainer = $('settings-pref-container');
 const settingsPrefAudioFormat = $('settings-pref-audio-format');
-const GEAR_SPIN_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spin-icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+const GEAR_SPIN_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="spin-icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
 const presetBestDesc = $('preset-best-desc');
 const presetAudioDesc = $('preset-audio-desc');
 const videoCardStrip = $('video-card-strip');
@@ -272,12 +272,12 @@ function showToast(message, type = 'error', duration = 4500) {
   if (snackbarIcon) {
     if (type === 'success') {
       snackbarIcon.innerHTML = `
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>`;
     } else {
       snackbarIcon.innerHTML = `
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="8" x2="12" y2="12"></line>
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -325,52 +325,12 @@ function clearFieldError() {
 }
 
 // ==========================================
-// 3. MATERIAL RIPPLE INTERACTION ENGINE
+// 3. INTERACTION FEEDBACK (No decorative ripple DOM injection)
 // ==========================================
 
-function createRipple(event) {
-  const target = event.currentTarget;
-  if (target.disabled) return;
-
-  const rect = target.getBoundingClientRect();
-  const circle = document.createElement('span');
-  const diameter = Math.max(rect.width, rect.height);
-  const radius = diameter / 2;
-
-  circle.style.width = circle.style.height = `${diameter}px`;
-  circle.style.left = `${event.clientX - rect.left - radius}px`;
-  circle.style.top = `${event.clientY - rect.top - radius}px`;
-  circle.classList.add('md-ripple-element');
-
-  const existingRipple = target.querySelector('.md-ripple-element');
-  if (existingRipple) existingRipple.remove();
-
-  target.appendChild(circle);
-
-  setTimeout(() => {
-    circle.remove();
-  }, 600);
+function createRipple() {
+  // Handled cleanly via CSS :active scale(0.98) and surface step
 }
-
-document.querySelectorAll('.md-ripple').forEach((el) => {
-  el.addEventListener('pointerdown', createRipple);
-});
-
-const rippleObserver = new MutationObserver((mutations) => {
-  mutations.forEach((mutation) => {
-    mutation.addedNodes.forEach((node) => {
-      if (node.nodeType === 1) {
-        if (node.classList.contains('md-ripple')) {
-          node.addEventListener('pointerdown', createRipple);
-        }
-        node.querySelectorAll?.('.md-ripple').forEach((el) => {
-          el.addEventListener('pointerdown', createRipple);
-        });
-      }
-    });
-  });
-});
-rippleObserver.observe(document.body, { childList: true, subtree: true });
 
 // ==========================================
 // 4. M3 TOPBAR NAVIGATION (DECK VS QUEUE VS SETTINGS)
@@ -408,57 +368,57 @@ if (tabQueueBtn) tabQueueBtn.addEventListener('click', () => switchTab('queue'))
 if (tabSettingsBtn) tabSettingsBtn.addEventListener('click', () => switchTab('settings'));
 
 // ==========================================
-// 5. MONET DYNAMIC PALETTE ENGINE
+// 5. STUDIO ACCENT PALETTES (WCAG AA >= 4.5:1)
 // ==========================================
 
 const MONET_PALETTES = {
-  indigo: {
-    name: 'Tech Indigo',
-    colorHex: '#3B82F6',
-    dark: { p: '#60A5FA', onP: '#0B132B', pC: '#1D4ED8', onPC: '#DBEAFE', sT: '#60A5FA' },
-    light: { p: '#2563EB', onP: '#FFFFFF', pC: '#DBEAFE', onPC: '#1E3A8A', sT: '#2563EB' }
-  },
   crimson: {
-    name: 'YouTube Crimson',
-    colorHex: '#BA1A1A',
-    dark: { p: '#FFB4AB', onP: '#690005', pC: '#93000A', onPC: '#FFDAD6', sT: '#FFB4AB' },
-    light: { p: '#BA1A1A', onP: '#FFFFFF', pC: '#FFDAD6', onPC: '#410002', sT: '#BA1A1A' }
+    name: 'Signal Red',
+    colorHex: '#cf2e32',
+    dark:  { accent: '#cf2e32', hover: '#b8262a', onAccent: '#ffffff', subtle: 'rgba(207, 46, 50, 0.14)' },
+    light: { accent: '#cf2e32', hover: '#b8262a', onAccent: '#ffffff', subtle: 'rgba(207, 46, 50, 0.10)' }
   },
   amber: {
-    name: 'Warm Amber',
-    colorHex: '#FFBA38',
-    dark: { p: '#FFBA38', onP: '#442C00', pC: '#624000', onPC: '#FFDF9E', sT: '#FFBA38' },
-    light: { p: '#805600', onP: '#FFFFFF', pC: '#FFDF9E', onPC: '#2B1A00', sT: '#805600' }
+    name: 'Amber',
+    colorHex: '#d97706',
+    dark:  { accent: '#eab308', hover: '#ca8a04', onAccent: '#141415', subtle: 'rgba(234, 179, 8, 0.14)' },
+    light: { accent: '#b45309', hover: '#92400e', onAccent: '#ffffff', subtle: 'rgba(180, 83, 9, 0.10)' }
+  },
+  indigo: {
+    name: 'Cobalt',
+    colorHex: '#2563eb',
+    dark:  { accent: '#2563eb', hover: '#1d4ed8', onAccent: '#ffffff', subtle: 'rgba(37, 99, 235, 0.14)' },
+    light: { accent: '#2563eb', hover: '#1d4ed8', onAccent: '#ffffff', subtle: 'rgba(37, 99, 235, 0.10)' }
   },
   blue: {
-    name: 'Ocean Blue',
-    colorHex: '#2E5AAC',
-    dark: { p: '#B2C5FF', onP: '#002B73', pC: '#1B449A', onPC: '#DAE2FF', sT: '#B2C5FF' },
-    light: { p: '#2E5AAC', onP: '#FFFFFF', pC: '#DAE2FF', onPC: '#001847', sT: '#2E5AAC' }
+    name: 'Slate Blue',
+    colorHex: '#1d4ed8',
+    dark:  { accent: '#1d4ed8', hover: '#1e40af', onAccent: '#ffffff', subtle: 'rgba(29, 78, 216, 0.14)' },
+    light: { accent: '#1d4ed8', hover: '#1e40af', onAccent: '#ffffff', subtle: 'rgba(29, 78, 216, 0.10)' }
   },
   emerald: {
-    name: 'Emerald Forest',
-    colorHex: '#1B6D24',
-    dark: { p: '#7CDA7B', onP: '#003A08', pC: '#005312', onPC: '#98F895', sT: '#7CDA7B' },
-    light: { p: '#1B6D24', onP: '#FFFFFF', pC: '#98F895', onPC: '#002203', sT: '#1B6D24' }
+    name: 'Forest',
+    colorHex: '#15803d',
+    dark:  { accent: '#15803d', hover: '#166534', onAccent: '#ffffff', subtle: 'rgba(21, 128, 61, 0.14)' },
+    light: { accent: '#15803d', hover: '#166534', onAccent: '#ffffff', subtle: 'rgba(21, 128, 61, 0.10)' }
   },
   violet: {
-    name: 'Cyber Violet',
-    colorHex: '#6750A4',
-    dark: { p: '#CFBCFF', onP: '#381E72', pC: '#4F378B', onPC: '#EADDFF', sT: '#CFBCFF' },
-    light: { p: '#6750A4', onP: '#FFFFFF', pC: '#EADDFF', onPC: '#21005D', sT: '#6750A4' }
+    name: 'Plum',
+    colorHex: '#6d28d9',
+    dark:  { accent: '#6d28d9', hover: '#5b21b6', onAccent: '#ffffff', subtle: 'rgba(109, 40, 217, 0.14)' },
+    light: { accent: '#6d28d9', hover: '#5b21b6', onAccent: '#ffffff', subtle: 'rgba(109, 40, 217, 0.10)' }
   },
   rose: {
-    name: 'Soft Rose',
-    colorHex: '#984061',
-    dark: { p: '#FFB1C8', onP: '#5E1133', pC: '#7B2949', onPC: '#FFD9E2', sT: '#FFB1C8' },
-    light: { p: '#984061', onP: '#FFFFFF', pC: '#FFD9E2', onPC: '#3E001D', sT: '#984061' }
+    name: 'Rose',
+    colorHex: '#be185d',
+    dark:  { accent: '#be185d', hover: '#9d174d', onAccent: '#ffffff', subtle: 'rgba(190, 24, 93, 0.14)' },
+    light: { accent: '#be185d', hover: '#9d174d', onAccent: '#ffffff', subtle: 'rgba(190, 24, 93, 0.10)' }
   },
   teal: {
-    name: 'Electric Teal',
-    colorHex: '#006A62',
-    dark: { p: '#80D5CB', onP: '#003732', pC: '#005049', onPC: '#9CF1E7', sT: '#80D5CB' },
-    light: { p: '#006A62', onP: '#FFFFFF', pC: '#9CF1E7', onPC: '#00201D', sT: '#006A62' }
+    name: 'Teal',
+    colorHex: '#0f766e',
+    dark:  { accent: '#0f766e', hover: '#115e59', onAccent: '#ffffff', subtle: 'rgba(15, 118, 110, 0.14)' },
+    light: { accent: '#0f766e', hover: '#115e59', onAccent: '#ffffff', subtle: 'rgba(15, 118, 110, 0.10)' }
   }
 };
 
@@ -468,160 +428,163 @@ const MONET_PALETTES = {
 
 const I18N = {
   ru: {
-    brand_subtitle: 'Быстрая загрузка видео и аудио',
+    nav_section_label: 'Разделы',
+    brand_subtitle: 'Загрузка и обрезка медиапотоков',
     tab_deck: 'Загрузка',
     tab_queue: 'Очередь',
     tab_settings: 'Настройки',
-    ffmpeg_ok: 'FFmpeg активен',
+    ffmpeg_ok: 'FFmpeg готов',
     ffmpeg_missing: 'FFmpeg не найден',
     ffmpeg_ok_title: 'FFmpeg подключён и готов к склейке',
-    ffmpeg_missing_title: 'Нажмите для автоматической установки FFmpeg',
+    ffmpeg_missing_title: 'Нажмите для установки FFmpeg',
     theme_toggle_title: 'Сменить тему (Светлая / Тёмная)',
     lang_toggle_title: 'Сменить язык (RU / EN)',
 
-    slot1_title: 'Ссылка на медиа',
-    slot1_caption: 'Вставьте адрес видео, трека или стрима с любой из 1800+ платформ',
+    slot1_title: 'Источник медиа',
+    slot1_caption: 'Вставьте ссылку на видео, аудио или плейлист с 1800+ платформ',
     slot1_label: 'Ссылка на видео или аудио',
+    slot1_placeholder: 'https://youtube.com/watch?v=...',
     btn_clear_url: 'Очистить поле',
     btn_paste_url: 'Вставить из буфера обмена',
     btn_probe: 'Найти видео',
-    btn_probe_loading: 'Ищем…',
-    btn_probe_found: 'Найдено!',
+    btn_probe_loading: 'Анализ…',
+    btn_probe_found: 'Поток найден',
     btn_probe_error: 'Ошибка',
-    clipboard_detected: 'В буфере найдена медиа-ссылка. Вставить?',
+    clipboard_detected: 'В буфере найдена ссылка на медиа. Вставить?',
     btn_paste: 'Вставить',
-    proxy_toggle: 'Сетевой прокси / SOCKS (обход замедлений и блокировок)',
+    proxy_toggle: 'Сетевой прокси / SOCKS',
     proxy_label: 'Адрес прокси (socks5://127.0.0.1:1080 или http://...)',
-    proxy_hint: 'Если доступ к сервису ограничен провайдером или VPN не маршрутизирует CLI-трафик — введите локальный адрес прокси.',
-    quick_examples_title: 'Быстрые примеры:',
-    quick_4k: 'Клип в 4K Ultra HD',
-    quick_shorts: 'Короткие видео (Shorts / Reels)',
-    quick_audio: 'Аудиоподкаст (MP3)',
-    empty_ready: 'Универсальный медиа-комбайн',
-    empty_desc: 'Вставьте ссылку на видео, аудио или плейлист (YouTube, VK Видео, Rutube, TikTok, Twitch и 1800+ других)',
-    platforms_supported_label: 'Поддерживаемые платформы:',
+    proxy_hint: 'Если доступ к сервису ограничен провайдером или VPN не маршрутизирует CLI-трафик, укажите локальный адрес прокси.',
+    quick_examples_title: 'Примеры потоков',
+    quick_4k: 'Клип 4K Ultra HD',
+    quick_shorts: 'Shorts / Reels',
+    quick_audio: 'Аудио MP3',
+    empty_ready: 'Вставьте ссылку на медиа',
+    empty_desc: 'Поддерживаются видео, аудио и плейлисты. Ссылку или текстовый список можно перетащить прямо в окно',
+    platforms_supported_label: 'Поддерживаемые платформы',
     platform_youtube: 'YouTube',
     platform_vk: 'VK Видео',
     platform_rutube: 'Rutube',
     platform_tiktok: 'TikTok',
     platform_twitch: 'Twitch',
     platform_reddit: 'Reddit',
-    platform_x: 'X / Twitter',
+    platform_x: 'X',
     platform_instagram: 'Instagram',
     platform_vimeo: 'Vimeo',
     platform_soundcloud: 'SoundCloud',
     platform_generic: 'Веб-источник',
-    platform_more: '+1800 других',
+    platform_more: '+1800',
     platform_chip_default: 'Платформа',
-    platform_yt_title: 'Поддерживается скачивание с YouTube',
-    platform_vk_title: 'Поддерживается скачивание с VK Видео',
-    platform_rt_title: 'Поддерживается скачивание с Rutube',
-    platform_tt_title: 'Поддерживается скачивание с TikTok',
-    platform_tw_title: 'Поддерживается скачивание с Twitch',
-    platform_rd_title: 'Поддерживается скачивание с Reddit',
-    platform_x_title: 'Поддерживается скачивание с X (Twitter)',
-    platform_ig_title: 'Поддерживается скачивание с Instagram',
-    platform_vm_title: 'Поддерживается скачивание с Vimeo',
-    platform_sc_title: 'Поддерживается скачивание с SoundCloud',
-    platform_more_title: 'Поддержка более 1800 других сайтов и сервисов',
-    preset_1080p_short: '1080p Full HD',
-    preset_720p_short: '720p HD',
+    platform_yt_title: 'YouTube',
+    platform_vk_title: 'VK Видео',
+    platform_rt_title: 'Rutube',
+    platform_tt_title: 'TikTok',
+    platform_tw_title: 'Twitch',
+    platform_rd_title: 'Reddit',
+    platform_x_title: 'X',
+    platform_ig_title: 'Instagram',
+    platform_vm_title: 'Vimeo',
+    platform_sc_title: 'SoundCloud',
+    platform_more_title: 'Более 1800 других платформ',
+    preset_1080p_short: '1080p',
+    preset_720p_short: '720p',
 
-    btn_save_thumb: 'Скачать обложку',
+    btn_save_thumb: 'Обложка',
     stat_views: 'просмотров',
+    signal_prefix: 'Тракт',
 
     slot2_title: 'Режим скачивания',
-    slot2_caption: 'Выберите формат выгрузки медиаконтента',
-    mode_both: 'Видео + Звук (MP4)',
-    mode_audio: 'Только аудио (MP3 / FLAC)',
+    slot2_caption: 'Формат выгрузки медиапотока',
+    mode_both: 'Видео + звук',
+    mode_audio: 'Только аудио',
     mode_video: 'Видео без звука',
 
     slot3_title: 'Качество загрузки',
-    slot3_caption: 'Выберите желаемое разрешение видеоряда',
+    slot3_caption: 'Разрешение видеопотока',
     slot3_title_audio: 'Качество звука',
-    slot3_caption_audio: 'Выберите желаемый аудиоформат и битрейт',
-    slot3_title_vonly: 'Качество видео (B-Roll)',
+    slot3_caption_audio: 'Аудиоформат и битрейт',
+    slot3_title_vonly: 'Видео без звука',
     slot3_caption_vonly: 'Только видеоряд без аудиодорожки',
     quality_video_label: 'Разрешение видео',
     quality_audio_label: 'Формат аудио',
-    preset_best_audio: 'MP3 · 320 kbps (наивысший битрейт)',
-    preset_m4a: 'M4A / AAC · 256 kbps (оригинальный чистый звук)',
-    preset_opus: 'Opus · высокое качество (веб-оптимизация)',
-    preset_flac: 'FLAC · Lossless (студийный звук без потерь)',
-    preset_wav: 'WAV · Без сжатия (несжатое аудио)',
+    preset_best_audio: 'MP3 · 320 kbps',
+    preset_m4a: 'M4A / AAC · 256 kbps',
+    preset_opus: 'Opus · высокое качество',
+    preset_flac: 'FLAC · без потерь',
+    preset_wav: 'WAV · без сжатия',
     preset_best_video: 'Максимальное качество',
     preset_best_short: 'Максимальное',
     preset_audio_short: 'Аудио MP3',
-    expert_toggle_btn: 'Настроить потоки',
+    expert_toggle_btn: 'Потоки',
     trim_toggle_btn: 'Обрезка',
     subtitles_toggle_btn: 'Субтитры',
-    expert_toggle_show: 'Экспертный выбор дорожек',
-    expert_toggle_hide: 'Скрыть экспертный выбор',
-    expert_video_title: 'Параметры видеопотока',
+    expert_toggle_show: 'Выбор дорожек',
+    expert_toggle_hide: 'Скрыть выбор дорожек',
+    expert_video_title: 'Видеопоток',
     expert_video_sub: 'Разрешение, частота кадров и кодек',
-    expert_video_label: 'Качество видеопотока',
-    expert_audio_title: 'Параметры аудиопотока',
-    expert_audio_sub: 'Битрейт, кодек и альтернативный дубляж',
-    expert_audio_label: 'Качество аудиопотока',
-    expert_track_label: 'Выбор языка дубляжа',
+    expert_video_label: 'Разрешение и кодек',
+    expert_audio_title: 'Аудиопоток',
+    expert_audio_sub: 'Битрейт, кодек и дорожки дубляжа',
+    expert_audio_label: 'Качество звука',
+    expert_track_label: 'Дорожка',
 
     slot4_title: 'Дополнительные опции',
     slot4_caption: 'Субтитры и обрезка по таймкодам',
     subtitles_title: 'Субтитры',
     subtitles_lang_label: 'Язык субтитров',
-    subtitles_embed_label: 'Вшить субтитры в контейнер',
+    subtitles_embed_label: 'Вшить в контейнер',
     subtitles_none: 'Субтитры не найдены',
     trim_title: 'Обрезка фрагмента',
-    trim_duration_prefix: 'Хронометраж клипа: ',
-    trim_start_label: 'Начало (От)',
-    trim_end_label: 'Конец (До)',
-    trim_hint: 'Передвигайте интерактивные ползунки или введите точные значения ЧЧ:ММ:СС. Скачивается только выбранный интервал.',
+    trim_duration_prefix: 'Отрезок ',
+    trim_start_label: 'Начало',
+    trim_end_label: 'Конец',
+    trim_hint: 'Передвигайте ползунки или введите ЧЧ:ММ:СС. Скачивается только выбранный отрезок.',
 
-    slot5_title: 'Директория и запуск',
-    slot5_caption: 'Подтвердите путь сохранения и запустите загрузку',
+    slot5_title: 'Папка и запуск',
+    slot5_caption: 'Путь сохранения и старт загрузки',
     folder_label: 'Папка сохранения',
     btn_browse: 'Выбрать',
     btn_open_folder: 'Открыть',
-    mode_chip_prefix: 'Режим:',
+    mode_chip_prefix: 'Тракт',
     btn_start_download: 'Скачать видео',
-    btn_add_to_queue: 'Добавить в очередь',
-    btn_add_to_queue_desc: 'Ставит в конец очереди (фоновая загрузка)',
+    btn_add_to_queue: 'В очередь',
+    btn_add_to_queue_desc: 'Добавить задачу в фоновую очередь',
 
-    btn_cancel_download: 'Отменить загрузку',
+    btn_cancel_download: 'Отмена',
     merging_stage: 'Сведение через FFmpeg…',
-    download_finished_toast: 'Загрузка успешно завершена!',
+    download_finished_toast: 'Файл сохранён',
 
-    queue_title: 'Диспетчер очереди',
-    queue_caption: 'Управление многопоточной выгрузкой и балансировкой скорости',
-    stat_total: 'Всего: ',
-    stat_active: 'Активно: ',
-    stat_pending: 'В очереди: ',
-    stat_done: 'Готово: ',
-    concurrency_label: 'Режим загрузки потоков',
-    mode_sequential: 'По очереди (1 поток)',
-    mode_parallel: 'Все вместе (3 потока)',
-    strategy_label: 'Приоритет распределения скорости',
+    queue_title: 'Очередь загрузок',
+    queue_caption: 'Многопоточная выгрузка, приоритеты и ограничение скорости',
+    stat_total: 'Всего',
+    stat_active: 'Активно',
+    stat_pending: 'В очереди',
+    stat_done: 'Готово',
+    concurrency_label: 'Режим потоков',
+    mode_sequential: '1 поток',
+    mode_parallel: '3 потока',
+    strategy_label: 'Порядок обработки',
     strategy_size: 'Сначала небольшие файлы',
     strategy_fifo: 'По порядку добавления',
-    strategy_manual: 'По приоритету задач (Высокий / Обычный)',
-    speed_limit_label: 'Лимит суммарной скорости',
-    speed_unlimited: 'Максимальная (Без ограничений)',
+    strategy_manual: 'По приоритету задач',
+    speed_limit_label: 'Лимит скорости',
+    speed_unlimited: 'Без ограничений',
     btn_queue_start_all: 'Запустить все',
     btn_queue_pause_all: 'Пауза',
-    btn_queue_batch: 'Пакетный ввод ссылок',
+    btn_queue_batch: 'Пакетный ввод',
     btn_queue_clear_done: 'Очистить завершённые',
-    queue_empty_title: 'Очередь выгрузки пуста',
-    queue_empty_desc: 'Добавьте несколько ссылок через «Пакетный ввод» или перейдите на вкладку «Загрузка» и нажмите «В очередь» для любого настроенного ролика.',
+    queue_empty_title: 'Очередь пуста',
+    queue_empty_desc: 'Добавьте ссылки через «Пакетный ввод» или нажмите «В очередь» на вкладке «Загрузка».',
     batch_drawer_title: 'Пакетное добавление ссылок',
-    batch_drawer_label: 'Список URL (по одной ссылке на строку)',
+    batch_drawer_label: 'По одной ссылке на строку',
     batch_drawer_placeholder: 'https://www.youtube.com/watch?v=...\nhttps://youtu.be/...\nhttps://www.youtube.com/shorts/...',
     btn_batch_submit: 'Добавить в очередь',
     btn_batch_close: 'Отмена',
     status_pending: 'В очереди',
     status_downloading: 'Скачивается',
-    status_merging: 'Склейка FFmpeg',
-    status_done: 'Завершено',
-    status_paused: 'На паузе',
+    status_merging: 'FFmpeg',
+    status_done: 'Готово',
+    status_paused: 'Пауза',
     status_cancelled: 'Отменено',
     status_error: 'Ошибка',
     btn_item_folder: 'Папка',
@@ -634,211 +597,212 @@ const I18N = {
     prio_low: 'Низкий',
 
     settings_lang_title: 'Язык интерфейса',
-    settings_lang_subtitle: 'Выберите язык отображения приложения',
-    settings_lang_label: 'Язык приложения',
-    settings_theme_title: 'Тема и динамические цвета Monet',
-    settings_theme_subtitle: 'Персонализация внешнего вида приложения в стиле Material You',
-    settings_theme_mode_label: 'Режим отображения',
+    settings_lang_subtitle: 'Язык отображения приложения',
+    settings_lang_label: 'Язык интерфейса',
+    settings_theme_title: 'Оформление',
+    settings_theme_subtitle: 'Тема интерфейса, язык и акцентный цвет',
+    settings_theme_mode_label: 'Тема',
     theme_dark: 'Тёмная',
     theme_light: 'Светлая',
     theme_auto: 'Системная',
-    settings_monet_palette_label: 'Акцентная палитра (Monet)',
-    settings_cookies_title: 'Импорт авторизации (Cookies)',
-    settings_cookies_subtitle: 'Обход капчи, защиты от ботов YouTube и доступ к видео 18+',
-    settings_cookies_label: 'Браузер для считывания сессии',
-    settings_cookies_hint: 'Позволяет скачивать видео с возрастным ограничением 18+, приватные ролики, доступные по ссылке видео и надежно обходить капчи/блокировки YouTube.',
+    settings_monet_palette_label: 'Акцентный цвет',
+    settings_cookies_title: 'Авторизация браузера',
+    settings_cookies_subtitle: 'Доступ к роликам 18+ и прохождение проверки ботов',
+    settings_cookies_label: 'Импорт Cookies из браузера',
+    settings_cookies_hint: 'Позволяет скачивать ролики с возрастным ограничением 18+, доступные по ссылке видео и проходить проверку на ботов.',
     cookies_none: 'Без авторизации (по умолчанию)',
-    settings_folder_title: 'Папка загрузок по умолчанию',
-    settings_folder_subtitle: 'Директория, которая автоматически подставляется при каждом запуске',
+    settings_folder_title: 'Хранение и доступ',
+    settings_folder_subtitle: 'Папка загрузок по умолчанию и импорт сессии браузера',
     settings_folder_input_label: 'Папка по умолчанию',
     btn_reset_folder: 'Сбросить к ~/Downloads/YT-Deck',
-    settings_adv_title: 'Продвинутые настройки',
-    settings_adv_subtitle: 'Экспертный режим, параметры кодеков и контейнеров по умолчанию',
+    settings_adv_title: 'Параметры потоков',
+    settings_adv_subtitle: 'Экспертный режим, кодеки и форматы по умолчанию',
     settings_expert_label: 'Экспертный режим',
-    settings_expert_hint: 'Отображать подробный выбор отдельных видео-, аудиодорожек и субтитров на главной вкладке загрузки',
-    settings_codec_label: 'Предпочитаемый видеокодек',
-    settings_container_label: 'Формат контейнера по умолчанию',
-    settings_audio_label: 'Формат аудио по умолчанию',
-    settings_system_title: 'Сведения о системе и ядре',
-    settings_system_subtitle: 'Версии приложения, движков и проверка обновлений',
-    tile_app_label: 'Приложение YT Deck',
+    settings_expert_hint: 'Показывать выбор отдельных видео-, аудиодорожек и субтитров на экране загрузки',
+    settings_codec_label: 'Видеокодек',
+    settings_container_label: 'Контейнер',
+    settings_audio_label: 'Формат аудио',
+    settings_system_title: 'Компоненты и обновления',
+    settings_system_subtitle: 'Версии локальных модулей и проверка обновлений',
+    tile_app_label: 'Приложение',
     btn_check_app_update: 'Проверить обновления',
-    tile_ytdlp_label: 'Модуль выгрузки',
-    btn_check_ytdlp_update: 'Проверить обновления',
-    tile_ffmpeg_label: 'Медиаконвертер',
+    tile_ytdlp_label: 'Модуль извлечения',
+    btn_check_ytdlp_update: 'Обновить yt-dlp',
+    tile_ffmpeg_label: 'Конвертер потоков',
     btn_download_ffmpeg: 'Установить FFmpeg',
     btn_update_ffmpeg: 'Обновить бинарник',
-    tile_design_label: 'Дизайн-система',
-    tile_design_sub: '7 палитр, Elevation tokens',
-    tile_webview_label: 'Клиентское окно',
-    tile_webview_sub: 'Аппаратное ускорение GUI',
+    tile_webview_label: 'Среда окна',
+    tile_webview_sub: 'Настольный контейнер Windows',
 
     checking_updates: 'Проверка обновлений на GitHub…',
-    new_version_available: 'Вышло обновление',
+    new_version_available: 'Доступно обновление',
     download_update: 'Обновить приложение',
-    updating_app: 'Загрузка и запуск обновления…',
+    updating_app: 'Загрузка обновления…',
     release_notes: 'Список изменений',
-    app_up_to_date: 'У вас установлена новейшая версия YT Deck',
-    app_up_to_date_toast: 'У вас установлена новейшая версия YT Deck (',
-    update_available_toast: 'Вышло обновление YT Deck: ',
-    update_check_error: 'Ошибка проверки обновлений',
-    update_server_error: 'Не удалось связаться с сервером обновлений: ',
-    toast_lang_switched: 'Язык переключён на Русский',
+    app_up_to_date: 'Установлена актуальная версия YT Deck',
+    app_up_to_date_toast: 'Установлена актуальная версия YT Deck (',
+    update_available_toast: 'Доступно обновление YT Deck: ',
+    update_check_error: 'Не удалось проверить обновления',
+    update_server_error: 'Ошибка связи с сервером обновлений: ',
+    toast_lang_switched: 'Язык переключён на русский',
   },
   en: {
-    brand_subtitle: 'Fast media stream downloader',
+    nav_section_label: 'Workspace',
+    brand_subtitle: 'Media stream downloader and trimmer',
     tab_deck: 'Deck',
     tab_queue: 'Queue',
     tab_settings: 'Settings',
-    ffmpeg_ok: 'FFmpeg Ready',
-    ffmpeg_missing: 'FFmpeg Missing',
-    ffmpeg_ok_title: 'FFmpeg is connected and ready for stream muxing',
-    ffmpeg_missing_title: 'Click to automatically install FFmpeg',
+    ffmpeg_ok: 'FFmpeg ready',
+    ffmpeg_missing: 'FFmpeg missing',
+    ffmpeg_ok_title: 'FFmpeg is connected and ready for muxing',
+    ffmpeg_missing_title: 'Click to install FFmpeg',
     theme_toggle_title: 'Switch theme (Light / Dark)',
     lang_toggle_title: 'Switch language (EN / RU)',
 
-    slot1_title: 'Media Stream URL',
-    slot1_caption: 'Paste a video, audio, or playlist URL from 1800+ supported platforms',
+    slot1_title: 'Media source',
+    slot1_caption: 'Paste a video, audio, or playlist link from 1800+ platforms',
     slot1_label: 'Media stream URL',
+    slot1_placeholder: 'https://youtube.com/watch?v=...',
     btn_clear_url: 'Clear URL',
     btn_paste_url: 'Paste from clipboard',
-    btn_probe: 'Fetch Stream',
-    btn_probe_loading: 'Fetching…',
-    btn_probe_found: 'Found!',
+    btn_probe: 'Inspect stream',
+    btn_probe_loading: 'Inspecting…',
+    btn_probe_found: 'Stream ready',
     btn_probe_error: 'Error',
     clipboard_detected: 'Media link detected in clipboard. Paste?',
     btn_paste: 'Paste',
-    proxy_toggle: 'Network Proxy / SOCKS (Bypass Geo-blocks & Throttling)',
-    proxy_label: 'Proxy Address (socks5://127.0.0.1:1080 or http://...)',
+    proxy_toggle: 'Network proxy / SOCKS',
+    proxy_label: 'Proxy address (socks5://127.0.0.1:1080 or http://...)',
     proxy_hint: 'If access is restricted by your ISP or VPN does not route CLI traffic, enter a local proxy address.',
-    quick_examples_title: 'Quick Examples:',
-    quick_4k: '4K Ultra HD Clip',
-    quick_shorts: 'Shorts / Reels Clip',
-    quick_audio: 'Audio Podcast (MP3)',
-    empty_ready: 'Universal Media Downloader',
-    empty_desc: 'Paste a video, audio, or playlist URL (YouTube, VK, Rutube, TikTok, Twitch, and 1800+ other sites)',
-    platforms_supported_label: 'Supported platforms:',
+    quick_examples_title: 'Sample streams',
+    quick_4k: '4K Ultra HD clip',
+    quick_shorts: 'Shorts / Reels',
+    quick_audio: 'Audio MP3',
+    empty_ready: 'Paste a media URL',
+    empty_desc: 'Supports videos, audio, and playlists. Drop a link or text file anywhere in the window',
+    platforms_supported_label: 'Supported platforms',
     platform_youtube: 'YouTube',
     platform_vk: 'VK Video',
     platform_rutube: 'Rutube',
     platform_tiktok: 'TikTok',
     platform_twitch: 'Twitch',
     platform_reddit: 'Reddit',
-    platform_x: 'X / Twitter',
+    platform_x: 'X',
     platform_instagram: 'Instagram',
     platform_vimeo: 'Vimeo',
     platform_soundcloud: 'SoundCloud',
-    platform_generic: 'Web Source',
-    platform_more: '+1800 others',
+    platform_generic: 'Web source',
+    platform_more: '+1800',
     platform_chip_default: 'Platform',
-    platform_yt_title: 'Download from YouTube supported',
-    platform_vk_title: 'Download from VK Video supported',
-    platform_rt_title: 'Download from Rutube supported',
-    platform_tt_title: 'Download from TikTok supported',
-    platform_tw_title: 'Download from Twitch supported',
-    platform_rd_title: 'Download from Reddit supported',
-    platform_x_title: 'Download from X (Twitter) supported',
-    platform_ig_title: 'Download from Instagram supported',
-    platform_vm_title: 'Download from Vimeo supported',
-    platform_sc_title: 'Download from SoundCloud supported',
-    platform_more_title: 'Support for over 1800 other sites and services',
-    preset_1080p_short: '1080p Full HD',
-    preset_720p_short: '720p HD',
+    platform_yt_title: 'YouTube',
+    platform_vk_title: 'VK Video',
+    platform_rt_title: 'Rutube',
+    platform_tt_title: 'TikTok',
+    platform_tw_title: 'Twitch',
+    platform_rd_title: 'Reddit',
+    platform_x_title: 'X',
+    platform_ig_title: 'Instagram',
+    platform_vm_title: 'Vimeo',
+    platform_sc_title: 'SoundCloud',
+    platform_more_title: 'Over 1800 other platforms',
+    preset_1080p_short: '1080p',
+    preset_720p_short: '720p',
 
-    btn_save_thumb: 'Save Thumbnail',
+    btn_save_thumb: 'Thumbnail',
     stat_views: 'views',
+    signal_prefix: 'Output',
 
-    slot2_title: 'Download Mode',
-    slot2_caption: 'Select media stream container format',
-    mode_both: 'Video + Audio (MP4)',
-    mode_audio: 'Audio Only (MP3 / FLAC)',
-    mode_video: 'Video Only (B-Roll)',
+    slot2_title: 'Download mode',
+    slot2_caption: 'Select media container mode',
+    mode_both: 'Video + audio',
+    mode_audio: 'Audio only',
+    mode_video: 'Video only',
 
-    slot3_title: 'Download Quality',
-    slot3_caption: 'Select desired video resolution',
-    slot3_title_audio: 'Audio Quality',
-    slot3_caption_audio: 'Select audio format and bitrate',
-    slot3_title_vonly: 'Video Quality (B-Roll)',
-    slot3_caption_vonly: 'Video stream without audio track',
-    quality_video_label: 'Video Resolution',
-    quality_audio_label: 'Audio Format',
-    preset_best_audio: 'MP3 · 320 kbps (Highest Bitrate)',
-    preset_m4a: 'M4A / AAC · 256 kbps (Clean Native Audio)',
-    preset_opus: 'Opus · High Quality (Web Optimized)',
-    preset_flac: 'FLAC · Lossless (Studio Master Audio)',
-    preset_wav: 'WAV · Uncompressed (PCM Audio)',
-    preset_best_video: 'Maximum Quality',
-    preset_best_short: 'Max Quality',
+    slot3_title: 'Download quality',
+    slot3_caption: 'Video resolution',
+    slot3_title_audio: 'Audio quality',
+    slot3_caption_audio: 'Audio format and bitrate',
+    slot3_title_vonly: 'Video only',
+    slot3_caption_vonly: 'Video stream without audio',
+    quality_video_label: 'Video resolution',
+    quality_audio_label: 'Audio format',
+    preset_best_audio: 'MP3 · 320 kbps',
+    preset_m4a: 'M4A / AAC · 256 kbps',
+    preset_opus: 'Opus · high quality',
+    preset_flac: 'FLAC · lossless',
+    preset_wav: 'WAV · uncompressed',
+    preset_best_video: 'Maximum quality',
+    preset_best_short: 'Max quality',
     preset_audio_short: 'Audio MP3',
-    expert_toggle_btn: 'Stream Config',
+    expert_toggle_btn: 'Streams',
     trim_toggle_btn: 'Trim',
     subtitles_toggle_btn: 'Subtitles',
-    expert_toggle_show: 'Expert Stream Selection',
-    expert_toggle_hide: 'Hide Expert Selection',
-    expert_video_title: 'Video Stream Details',
-    expert_video_sub: 'Resolution, frame rate, and video codec',
-    expert_video_label: 'Video Stream Format',
-    expert_audio_title: 'Audio Stream Details',
-    expert_audio_sub: 'Bitrate, audio codec, and alternate dubs',
-    expert_audio_label: 'Audio Stream Format',
-    expert_track_label: 'Dub Language Selection',
+    expert_toggle_show: 'Stream selection',
+    expert_toggle_hide: 'Hide stream selection',
+    expert_video_title: 'Video stream',
+    expert_video_sub: 'Resolution, frame rate, and codec',
+    expert_video_label: 'Resolution and codec',
+    expert_audio_title: 'Audio stream',
+    expert_audio_sub: 'Bitrate, codec, and alternate dubs',
+    expert_audio_label: 'Audio quality',
+    expert_track_label: 'Track',
 
-    slot4_title: 'Extra Options',
+    slot4_title: 'Extra options',
     slot4_caption: 'Subtitles and timecode trimming',
     subtitles_title: 'Subtitles',
-    subtitles_lang_label: 'Subtitle Language',
-    subtitles_embed_label: 'Embed subtitles in container',
+    subtitles_lang_label: 'Subtitle language',
+    subtitles_embed_label: 'Embed in container',
     subtitles_none: 'No subtitles available',
-    trim_title: 'Trim Clip',
-    trim_duration_prefix: 'Clip Duration: ',
-    trim_start_label: 'Start (From)',
-    trim_end_label: 'End (To)',
-    trim_hint: 'Drag interactive timeline handles or enter exact HH:MM:SS values. Only the selected interval will be downloaded.',
+    trim_title: 'Trim segment',
+    trim_duration_prefix: 'Clip ',
+    trim_start_label: 'Start',
+    trim_end_label: 'End',
+    trim_hint: 'Drag handles or enter HH:MM:SS. Only the selected byte range is downloaded.',
 
-    slot5_title: 'Target Directory & Start',
-    slot5_caption: 'Verify save destination and begin processing',
-    folder_label: 'Save Directory',
+    slot5_title: 'Destination',
+    slot5_caption: 'Save folder and start download',
+    folder_label: 'Save folder',
     btn_browse: 'Browse',
     btn_open_folder: 'Open',
-    mode_chip_prefix: 'Mode:',
-    btn_start_download: 'Download Media',
-    btn_add_to_queue: 'Add to Queue',
-    btn_add_to_queue_desc: 'Enqueue task for background batch processing',
+    mode_chip_prefix: 'Output',
+    btn_start_download: 'Download media',
+    btn_add_to_queue: 'Add to queue',
+    btn_add_to_queue_desc: 'Enqueue task for background processing',
 
-    btn_cancel_download: 'Cancel Download',
+    btn_cancel_download: 'Cancel',
     merging_stage: 'Muxing with FFmpeg…',
-    download_finished_toast: 'Download completed successfully!',
+    download_finished_toast: 'File saved',
 
-    queue_title: 'Queue Manager',
-    queue_caption: 'Multi-stream concurrency and bandwidth allocation',
-    stat_total: 'Total: ',
-    stat_active: 'Active: ',
-    stat_pending: 'Pending: ',
-    stat_done: 'Done: ',
-    concurrency_label: 'Concurrency Mode',
-    mode_sequential: 'Sequential (1 stream)',
-    mode_parallel: 'Parallel (3 streams)',
-    strategy_label: 'Bandwidth Priority Strategy',
-    strategy_size: 'Smallest Files First',
-    strategy_fifo: 'FIFO (Order of Addition)',
-    strategy_manual: 'Custom Priority Ranking (High / Normal)',
-    speed_limit_label: 'Total Speed Limit',
-    speed_unlimited: 'Maximum (Unlimited)',
-    btn_queue_start_all: 'Start All',
-    btn_queue_pause_all: 'Pause All',
-    btn_queue_batch: 'Batch Add URLs',
-    btn_queue_clear_done: 'Clear Completed',
-    queue_empty_title: 'Download Queue is Empty',
-    queue_empty_desc: 'Add links via "Batch Add" or go to the "Deck" tab and click "Add to Queue" for any probed video.',
-    batch_drawer_title: 'Batch URL Ingestion',
-    batch_drawer_label: 'URL List (one link per line)',
+    queue_title: 'Download queue',
+    queue_caption: 'Multi-stream concurrency, priorities, and bandwidth limit',
+    stat_total: 'Total',
+    stat_active: 'Active',
+    stat_pending: 'Queued',
+    stat_done: 'Completed',
+    concurrency_label: 'Concurrency',
+    mode_sequential: '1 stream',
+    mode_parallel: '3 streams',
+    strategy_label: 'Queue order',
+    strategy_size: 'Smallest files first',
+    strategy_fifo: 'Order added',
+    strategy_manual: 'Task priority',
+    speed_limit_label: 'Speed limit',
+    speed_unlimited: 'Unlimited',
+    btn_queue_start_all: 'Start all',
+    btn_queue_pause_all: 'Pause',
+    btn_queue_batch: 'Batch add',
+    btn_queue_clear_done: 'Clear completed',
+    queue_empty_title: 'Queue is empty',
+    queue_empty_desc: 'Add links via "Batch add" or click "Add to queue" from the Deck tab.',
+    batch_drawer_title: 'Batch add URLs',
+    batch_drawer_label: 'One link per line',
     batch_drawer_placeholder: 'https://www.youtube.com/watch?v=...\nhttps://youtu.be/...\nhttps://www.youtube.com/shorts/...',
-    btn_batch_submit: 'Add to Queue',
+    btn_batch_submit: 'Add to queue',
     btn_batch_close: 'Cancel',
-    status_pending: 'Pending',
+    status_pending: 'Queued',
     status_downloading: 'Downloading',
-    status_merging: 'FFmpeg Muxing',
-    status_done: 'Completed',
+    status_merging: 'FFmpeg',
+    status_done: 'Done',
     status_paused: 'Paused',
     status_cancelled: 'Cancelled',
     status_error: 'Error',
@@ -851,56 +815,54 @@ const I18N = {
     prio_normal: 'Normal',
     prio_low: 'Low',
 
-    settings_lang_title: 'Interface Language',
-    settings_lang_subtitle: 'Choose application display language',
-    settings_lang_label: 'Display Language',
-    settings_theme_title: 'Theme & Monet Palette Engine',
-    settings_theme_subtitle: 'Personalize application appearance with Material You colors',
-    settings_theme_mode_label: 'Display Mode',
+    settings_lang_title: 'Interface language',
+    settings_lang_subtitle: 'Application display language',
+    settings_lang_label: 'Interface language',
+    settings_theme_title: 'Appearance',
+    settings_theme_subtitle: 'Interface theme, language, and accent color',
+    settings_theme_mode_label: 'Theme',
     theme_dark: 'Dark',
     theme_light: 'Light',
     theme_auto: 'System',
-    settings_monet_palette_label: 'Accent Palette (Monet)',
-    settings_cookies_title: 'Browser Session Cookies',
-    settings_cookies_subtitle: 'Bypass CAPTCHA, YouTube player bot checks, and access 18+ videos',
-    settings_cookies_label: 'Browser for Session Extraction',
-    settings_cookies_hint: 'Enables downloading age-restricted 18+ videos, unlisted media, and bypassing YouTube player bot verification.',
+    settings_monet_palette_label: 'Accent color',
+    settings_cookies_title: 'Browser session',
+    settings_cookies_subtitle: 'Access 18+ videos and pass bot verification',
+    settings_cookies_label: 'Import browser cookies',
+    settings_cookies_hint: 'Enables downloading age-restricted 18+ videos, unlisted media, and passing player bot checks.',
     cookies_none: 'No authentication (Default)',
-    settings_folder_title: 'Default Download Directory',
-    settings_folder_subtitle: 'Directory populated automatically on application startup',
-    settings_folder_input_label: 'Default Folder',
+    settings_folder_title: 'Storage and access',
+    settings_folder_subtitle: 'Default download folder and browser session import',
+    settings_folder_input_label: 'Default folder',
     btn_reset_folder: 'Reset to ~/Downloads/YT-Deck',
-    settings_adv_title: 'Advanced Settings',
-    settings_adv_subtitle: 'Expert mode, default codecs, and container preferences',
-    settings_expert_label: 'Expert Mode',
-    settings_expert_hint: 'Display detailed video/audio stream and subtitle selection on main deck',
-    settings_codec_label: 'Preferred Video Codec',
-    settings_container_label: 'Default Container Format',
-    settings_audio_label: 'Default Audio Format',
-    settings_system_title: 'System Information & Updates',
-    settings_system_subtitle: 'Application versions, engine status, and update checks',
-    tile_app_label: 'YT Deck Application',
-    btn_check_app_update: 'Check for Updates',
-    tile_ytdlp_label: 'Extraction Core',
+    settings_adv_title: 'Stream defaults',
+    settings_adv_subtitle: 'Expert mode, preferred codecs, and containers',
+    settings_expert_label: 'Expert mode',
+    settings_expert_hint: 'Show separate video, audio, and subtitle stream controls on the Deck tab',
+    settings_codec_label: 'Video codec',
+    settings_container_label: 'Container',
+    settings_audio_label: 'Audio format',
+    settings_system_title: 'Components and updates',
+    settings_system_subtitle: 'Local engine versions and update checks',
+    tile_app_label: 'Application',
+    btn_check_app_update: 'Check updates',
+    tile_ytdlp_label: 'Extraction core',
     btn_check_ytdlp_update: 'Update yt-dlp',
-    tile_ffmpeg_label: 'Media Converter',
+    tile_ffmpeg_label: 'Stream muxer',
     btn_download_ffmpeg: 'Install FFmpeg',
-    btn_update_ffmpeg: 'Update Binary',
-    tile_design_label: 'Design System',
-    tile_design_sub: '7 Monet palettes, Elevation tokens',
-    tile_webview_label: 'Client Runtime',
-    tile_webview_sub: 'Hardware-accelerated GUI',
+    btn_update_ffmpeg: 'Update binary',
+    tile_webview_label: 'Window runtime',
+    tile_webview_sub: 'Windows desktop container',
 
     checking_updates: 'Checking GitHub for updates…',
-    new_version_available: 'New Update Available',
-    download_update: 'Update Application',
-    updating_app: 'Downloading and launching update…',
-    release_notes: 'Release Notes',
-    app_up_to_date: 'You have the latest version of YT Deck',
-    app_up_to_date_toast: 'You are running the latest version of YT Deck (',
-    update_available_toast: 'New update released for YT Deck: ',
+    new_version_available: 'Update available',
+    download_update: 'Update application',
+    updating_app: 'Downloading update…',
+    release_notes: 'Release notes',
+    app_up_to_date: 'YT Deck is up to date',
+    app_up_to_date_toast: 'YT Deck is up to date (',
+    update_available_toast: 'Update available for YT Deck: ',
     update_check_error: 'Failed to check for updates',
-    update_server_error: 'Could not contact update server: ',
+    update_server_error: 'Could not reach update server: ',
     toast_lang_switched: 'Language switched to English',
   }
 };
@@ -1030,7 +992,7 @@ if (languageModeSegmented) {
 }
 
 let currentThemeMode = initialSettings.theme_mode || localStorage.getItem('ytdeck_theme_mode') || 'dark';
-let currentMonetPalette = initialSettings.monet_palette || localStorage.getItem('ytdeck_monet_palette') || 'indigo';
+let currentMonetPalette = initialSettings.monet_palette || localStorage.getItem('ytdeck_monet_palette') || 'crimson';
 
 function applyThemeMode(mode, save = true) {
   currentThemeMode = mode;
@@ -1040,6 +1002,11 @@ function applyThemeMode(mode, save = true) {
   }
 
   document.documentElement.setAttribute('data-theme', effective);
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', effective === 'light' ? '#fafafa' : '#141415');
+  }
 
   if (themeIconDark && themeIconLight) {
     themeIconDark.hidden = effective === 'light';
@@ -1062,6 +1029,17 @@ function applyThemeMode(mode, save = true) {
   }
 }
 
+if (window.matchMedia) {
+  const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: light)');
+  if (colorSchemeMedia.addEventListener) {
+    colorSchemeMedia.addEventListener('change', () => {
+      if (currentThemeMode === 'auto') {
+        applyThemeMode('auto', false);
+      }
+    });
+  }
+}
+
 function applyMonetPalette(paletteKey, save = true) {
   if (!MONET_PALETTES[paletteKey]) paletteKey = 'crimson';
   currentMonetPalette = paletteKey;
@@ -1071,17 +1049,10 @@ function applyMonetPalette(paletteKey, save = true) {
   const tokens = effectiveMode === 'light' ? pal.light : pal.dark;
 
   const r = document.documentElement;
-  r.style.setProperty('--md-sys-color-primary', tokens.p);
-  r.style.setProperty('--md-sys-color-on-primary', tokens.onP);
-  r.style.setProperty('--md-sys-color-primary-container', tokens.pC);
-  r.style.setProperty('--md-sys-color-on-primary-container', tokens.onPC);
-  r.style.setProperty('--md-sys-color-surface-tint', tokens.sT);
-
-  // Sync secondary variables so all tonal/secondary elements follow the Monet palette
-  r.style.setProperty('--md-sys-color-secondary', tokens.p);
-  r.style.setProperty('--md-sys-color-on-secondary', tokens.onP);
-  r.style.setProperty('--md-sys-color-secondary-container', tokens.pC);
-  r.style.setProperty('--md-sys-color-on-secondary-container', tokens.onPC);
+  r.style.setProperty('--accent', tokens.accent);
+  r.style.setProperty('--accent-hover', tokens.hover);
+  r.style.setProperty('--on-accent', tokens.onAccent);
+  r.style.setProperty('--accent-subtle', tokens.subtle);
 
   if (activeMonetName) activeMonetName.textContent = pal.name;
 
@@ -1106,19 +1077,18 @@ function initMonetSwatches() {
   Object.entries(MONET_PALETTES).forEach(([key, info]) => {
     const swatch = document.createElement('button');
     swatch.type = 'button';
-    swatch.className = `monet-swatch md-ripple ${key === currentMonetPalette ? 'active' : ''}`;
+    swatch.className = `monet-swatch ${key === currentMonetPalette ? 'active' : ''}`;
     swatch.dataset.palette = key;
     swatch.setAttribute('role', 'radio');
     swatch.setAttribute('aria-checked', String(key === currentMonetPalette));
     swatch.title = info.name;
 
     swatch.innerHTML = `
-      <div class="swatch-circle" style="background-color: ${info.colorHex};">
-        <svg class="swatch-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
+      <span class="swatch-circle" style="background-color: ${info.colorHex};" aria-hidden="true"></span>
       <span class="swatch-label">${info.name}</span>
+      <svg class="swatch-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
     `;
 
     swatch.addEventListener('click', () => {
@@ -1186,7 +1156,7 @@ function setupCustomDropdown(selectEl) {
   trigger.innerHTML = `
     <span class="m3-dropdown-text">—</span>
     <span class="m3-dropdown-arrow">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="6 9 12 15 18 9"></polyline>
       </svg>
     </span>
@@ -1268,7 +1238,7 @@ function updateCustomDropdown(selectEl) {
 
     item.innerHTML = `
       <div class="m3-dropdown-item-left">
-        <svg class="m3-dropdown-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="m3-dropdown-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
         <span>${mainLabel}</span>
@@ -2014,8 +1984,8 @@ function updateTrimSliderUI() {
 
   const clipDuration = Math.max(0, valEnd - valStart);
   const clipStr = formatSecondsToTime(clipDuration);
-  const durLabel = `${t('trim_duration_prefix', 'Хронометраж клипа: ')}${clipStr}`;
-  if (trimLblClipInfo) trimLblClipInfo.textContent = durLabel;
+  const durLabel = `${t('trim_duration_prefix', 'Отрезок ')}${clipStr}`;
+  if (trimLblClipInfo) trimLblClipInfo.textContent = `${formatSecondsToTime(valStart)} — ${formatSecondsToTime(valEnd)}`;
   if (trimDurationBadge) trimDurationBadge.textContent = durLabel;
 }
 
@@ -2111,24 +2081,28 @@ function updateMode() {
   const currentTrack = (availableAudioTracks.length > 1 && audioTrackSelect && audioTrackSelect.value !== '')
     ? availableAudioTracks[parseInt(audioTrackSelect.value, 10) || 0]
     : null;
-  const trackSuffix = currentTrack ? ` [${currentTrack.title.split('·')[0].trim()}]` : '';
+  const trackSuffix = currentTrack ? ` · ${currentTrack.title.split('·')[0].trim()}` : '';
 
+  const isEn = currentLanguage === 'en';
   let text = '';
-  let btnLabel = 'Скачать видео';
+  let btnLabel = isEn ? 'Download media' : 'Скачать видео';
   const selQualityText = simplePresetSelect?.selectedOptions[0]?.textContent || '';
-  const cleanQuality = selQualityText ? selQualityText.split('·')[0].trim() : '';
+  let cleanQuality = selQualityText ? selQualityText.split('·')[0].trim() : '';
+  if (cleanQuality.includes('(') && !cleanQuality.includes(')')) {
+    cleanQuality += ')';
+  }
 
   if (currentMode === 'both') {
-    const qPart = cleanQuality ? ` (${cleanQuality})` : '';
-    text = `Видео + Звук${qPart}${trackSuffix} · ${selectedContainer.toUpperCase()}`;
-    btnLabel = 'Скачать видео со звуком';
+    const qPart = cleanQuality ? ` · ${cleanQuality}` : '';
+    text = `${selectedContainer.toUpperCase()} · ${isEn ? 'Video + audio' : 'Видео + звук'}${qPart}${trackSuffix}`;
+    btnLabel = isEn ? 'Download video' : 'Скачать видео';
   } else if (currentMode === 'audio') {
-    text = `Только аудио${trackSuffix} · ${selectedAudioFormat.toUpperCase()}`;
-    btnLabel = 'Скачать аудиофайл';
+    text = `${selectedAudioFormat.toUpperCase()} · ${isEn ? 'Audio only' : 'Только аудио'}${trackSuffix}`;
+    btnLabel = isEn ? 'Download audio' : 'Скачать аудио';
   } else if (currentMode === 'video') {
-    const qPart = cleanQuality ? ` (${cleanQuality})` : '';
-    text = `Видеоряд${qPart} без звука · ${selectedContainer.toUpperCase()}`;
-    btnLabel = 'Скачать видеоряд';
+    const qPart = cleanQuality ? ` · ${cleanQuality}` : '';
+    text = `${selectedContainer.toUpperCase()} · ${isEn ? 'Video only' : 'Только видео'}${qPart}`;
+    btnLabel = isEn ? 'Download video' : 'Скачать видеоряд';
   }
 
   if (modeText) modeText.textContent = text;
@@ -2538,7 +2512,7 @@ if (playlistModalConfirmBtn) {
       const data = await res.json();
       if (data.ok) {
         hidePlaylistModal();
-        showToast(`Плейлист добавлен в очередь (${data.added} видео)!`, 'success', 3500);
+        showToast(`Плейлист в очереди: ${data.added} видео`, 'success', 3500);
         switchTab('queue');
       } else {
         showToast(data.error || 'Ошибка добавления плейлиста в очередь', 'error', 6000);
@@ -2675,21 +2649,21 @@ function setProbeBtnState(state, label = null) {
 
   if (state === 'loading') {
     probeBtn.disabled = true;
-    if (labelEl) labelEl.textContent = label || 'Анализ…';
+    if (labelEl) labelEl.textContent = label || t('btn_probe_loading', 'Анализ…');
   } else if (state === 'success') {
     probeBtn.disabled = false;
-    if (labelEl) labelEl.textContent = label || 'Найдено!';
+    if (labelEl) labelEl.textContent = label || t('btn_probe_found', 'Поток найден');
     setTimeout(() => {
       if (probeBtn.getAttribute('data-state') === 'success') {
-        setProbeBtnState('idle', 'Найти видео');
+        setProbeBtnState('idle', t('btn_probe', 'Найти видео'));
       }
     }, 2500);
   } else if (state === 'error') {
     probeBtn.disabled = false;
-    if (labelEl) labelEl.textContent = label || 'Ошибка';
+    if (labelEl) labelEl.textContent = label || t('btn_probe_error', 'Ошибка');
     setTimeout(() => {
       if (probeBtn.getAttribute('data-state') === 'error') {
-        setProbeBtnState('idle', 'Найти видео');
+        setProbeBtnState('idle', t('btn_probe', 'Найти видео'));
       }
     }, 2500);
   } else if (state === 'empty') {
@@ -2697,12 +2671,12 @@ function setProbeBtnState(state, label = null) {
     if (labelEl) labelEl.textContent = label || 'Вставьте URL';
     setTimeout(() => {
       if (probeBtn.getAttribute('data-state') === 'empty') {
-        setProbeBtnState('idle', 'Найти видео');
+        setProbeBtnState('idle', t('btn_probe', 'Найти видео'));
       }
     }, 2000);
   } else {
     probeBtn.disabled = false;
-    if (labelEl) labelEl.textContent = label || 'Найти видео';
+    if (labelEl) labelEl.textContent = label || t('btn_probe', 'Найти видео');
   }
 }
 
@@ -2777,7 +2751,7 @@ async function probe() {
     currentDurationSec = data.duration_sec || 0;
     currentEstimatedSize = (data.video_formats && data.video_formats[0] && data.video_formats[0].size) || 0;
 
-    setProbeBtnState('success', 'Найдено!');
+    setProbeBtnState('success', t('btn_probe_found', 'Поток найден'));
 
     // Populate video metadata card
     if (trackThumb) trackThumb.src = currentThumbnailUrl;
@@ -3007,7 +2981,7 @@ function handleDownloadProgressUpdate(data) {
     if (data.folder) updateAllDirInputs(data.folder, false);
     if (downloadBtn) downloadBtn.disabled = false;
     if (splitMenuToggleBtn) splitMenuToggleBtn.disabled = false;
-    showToast('Загрузка успешно завершена!', 'success', 3500);
+    showToast(t('download_finished_toast', 'Файл сохранён'), 'success', 3500);
   } else if (data.status === 'cancelled') {
     stopJobPolling();
     if (linearProg) linearProg.classList.remove('indeterminate');
@@ -3187,7 +3161,7 @@ if (deckAddQueueBtn) {
       });
       const data = await res.json();
       if (data.ok) {
-        showToast('Ролик успешно добавлен в очередь!', 'success', 3000);
+        showToast('Добавлено в очередь', 'success', 3000);
         renderQueue(data.queue);
       } else {
         showToast(data.error || 'Не удалось добавить в очередь', 'error');
@@ -3331,7 +3305,7 @@ if (batchSubmitBtn && batchUrlsInput) {
       if (data.ok) {
         batchUrlsInput.value = '';
         if (batchAddDrawer) batchAddDrawer.hidden = true;
-        showToast(`Добавлено ${data.added} роликов в очередь!`, 'success', 3500);
+        showToast(`Добавлено в очередь: ${data.added}`, 'success', 3500);
         renderQueue(data.queue);
       } else {
         showToast(data.error || 'Ошибка добавления ссылок', 'error');
@@ -3366,7 +3340,10 @@ function renderQueue(queueData) {
 
   // Update Stats Counters
   if (qStatTotal) qStatTotal.textContent = stats.total || 0;
-  if (qStatActive) qStatActive.textContent = stats.active || 0;
+  if (qStatActive) {
+    qStatActive.textContent = stats.active || 0;
+    qStatActive.classList.toggle('q-stat-value--active', (stats.active || 0) > 0);
+  }
   if (qStatPending) qStatPending.textContent = stats.pending || 0;
   if (qStatDone) qStatDone.textContent = stats.done || 0;
 
@@ -3406,9 +3383,9 @@ function renderQueue(queueData) {
 
   if (!items.length) {
     queueItemsContainer.innerHTML = `
-      <div class="m3-card m3-card--outlined queue-empty-state">
+      <div class="m3-card queue-empty-state">
         <div class="empty-icon-badge">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
             <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -3417,8 +3394,8 @@ function renderQueue(queueData) {
             <line x1="3" y1="18" x2="3.01" y2="18"></line>
           </svg>
         </div>
-        <h3 class="empty-title">${t('queue_empty_title', 'Очередь выгрузки пуста')}</h3>
-        <p class="empty-desc">${t('queue_empty_desc', 'Добавьте несколько ссылок через «Пакетный ввод» или перейдите на вкладку «Загрузка» и нажмите «В очередь» для любого настроенного ролика.')}</p>
+        <h3 class="empty-title">${t('queue_empty_title', 'Очередь пуста')}</h3>
+        <p class="empty-desc">${t('queue_empty_desc', 'Добавьте ссылки через «Пакетный ввод» или нажмите «В очередь» на вкладке «Загрузка».')}</p>
       </div>
     `;
     return;
@@ -3426,7 +3403,7 @@ function renderQueue(queueData) {
 
   items.forEach((item, index) => {
     const card = document.createElement('div');
-    card.className = `m3-card m3-card--outlined queue-item-card queue-item--${item.status || 'pending'}`;
+    card.className = `queue-item-card queue-item--${item.status || 'pending'}`;
     card.id = `queue-item-${item.id}`;
 
     // Format badge text
@@ -3471,7 +3448,10 @@ function renderQueue(queueData) {
       <div class="q-item-center">
         <div class="q-item-topline">
           <h4 class="q-item-title" title="${item.title || item.url}">${item.title || item.url}</h4>
-          <span class="m3-badge m3-badge--${statusClass} q-status-pill">${statusText}</span>
+          <span class="q-status-indicator q-status-indicator--${statusClass} q-status-pill">
+            <span class="q-status-dot" aria-hidden="true"></span>
+            <span class="q-status-label">${statusText}</span>
+          </span>
         </div>
 
         <div class="q-item-subline">
@@ -3485,14 +3465,13 @@ function renderQueue(queueData) {
         <!-- Live Progress bar -->
         <div class="q-item-progress-wrap ${isRunning ? 'active' : ''}">
           <div class="m3-linear-progress" role="progressbar" aria-valuenow="${pct}">
-            <div class="m3-progress-track"></div>
             <div class="m3-progress-indicator" style="width: ${pct}%;"></div>
           </div>
           <div class="q-item-stats font-mono">
             <span>${pct}%</span>
-            <span>${item.speed || ''}</span>
-            <span>${item.downloaded ? item.downloaded + ' / ' + item.total : ''}</span>
-            <span>${item.eta ? 'ETA ' + item.eta : ''}</span>
+            ${item.speed ? `<span>${item.speed}</span>` : ''}
+            ${item.downloaded ? `<span>${item.downloaded} / ${item.total}</span>` : ''}
+            ${item.eta ? `<span>ETA ${item.eta}</span>` : ''}
           </div>
         </div>
       </div>
@@ -3500,7 +3479,7 @@ function renderQueue(queueData) {
       <div class="q-item-right">
         <!-- Priority Selector -->
         <div class="q-priority-control" title="${t('prio_tooltip', 'Приоритет задачи')}">
-          <select class="m3-select q-prio-select font-mono" data-item-id="${item.id}">
+          <select class="q-prio-select font-mono" data-item-id="${item.id}">
             <option value="high" ${item.priority === 'high' ? 'selected' : ''}>${t('prio_high', 'Высокий')}</option>
             <option value="normal" ${item.priority === 'normal' || !item.priority ? 'selected' : ''}>${t('prio_normal', 'Обычный')}</option>
             <option value="low" ${item.priority === 'low' ? 'selected' : ''}>${t('prio_low', 'Низкий')}</option>
@@ -3509,31 +3488,31 @@ function renderQueue(queueData) {
 
         <!-- Reorder Buttons -->
         <div class="q-reorder-btns">
-          <button type="button" class="m3-icon-btn m3-icon-btn--small q-move-up-btn md-ripple" data-item-id="${item.id}" title="${t('btn_move_up', 'Переместить вверх')}" ${index === 0 ? 'disabled' : ''}>
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          <button type="button" class="m3-icon-btn q-move-up-btn" data-item-id="${item.id}" title="${t('btn_move_up', 'Переместить вверх')}" ${index === 0 ? 'disabled' : ''}>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
           </button>
-          <button type="button" class="m3-icon-btn m3-icon-btn--small q-move-down-btn md-ripple" data-item-id="${item.id}" title="${t('btn_move_down', 'Переместить вниз')}" ${index === items.length - 1 ? 'disabled' : ''}>
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <button type="button" class="m3-icon-btn q-move-down-btn" data-item-id="${item.id}" title="${t('btn_move_down', 'Переместить вниз')}" ${index === items.length - 1 ? 'disabled' : ''}>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
         </div>
 
         <!-- Item Action Buttons -->
         <div class="q-item-actions">
           ${isRunning ? `
-            <button type="button" class="m3-btn m3-btn--tonal m3-btn--small q-pause-btn md-ripple" data-item-id="${item.id}" title="${t('btn_item_pause', 'Пауза')}">${t('btn_item_pause', 'Пауза')}</button>
-            <button type="button" class="m3-btn m3-btn--outlined m3-btn--small q-cancel-btn md-ripple" data-item-id="${item.id}" title="${t('btn_item_cancel', 'Отмена')}">${t('btn_item_cancel', 'Отмена')}</button>
+            <button type="button" class="m3-btn m3-btn--tonal m3-btn--small q-pause-btn" data-item-id="${item.id}" title="${t('btn_item_pause', 'Пауза')}">${t('btn_item_pause', 'Пауза')}</button>
+            <button type="button" class="m3-btn m3-btn--outlined m3-btn--small q-cancel-btn" data-item-id="${item.id}" title="${t('btn_item_cancel', 'Отмена')}">${t('btn_item_cancel', 'Отмена')}</button>
           ` : ''}
           ${item.status === 'pending' ? `
-            <button type="button" class="m3-btn m3-btn--tonal m3-btn--small q-pause-btn md-ripple" data-item-id="${item.id}" title="${t('btn_item_pause', 'Пауза')}">${t('btn_item_pause', 'Пауза')}</button>
+            <button type="button" class="m3-btn m3-btn--tonal m3-btn--small q-pause-btn" data-item-id="${item.id}" title="${t('btn_item_pause', 'Пауза')}">${t('btn_item_pause', 'Пауза')}</button>
           ` : ''}
           ${item.status === 'paused' || item.status === 'error' || item.status === 'cancelled' ? `
-            <button type="button" class="m3-btn m3-btn--tonal m3-btn--small q-resume-btn md-ripple" data-item-id="${item.id}" title="${t('btn_item_resume', 'Продолжить')}">${t('btn_item_resume', 'Продолжить')}</button>
+            <button type="button" class="m3-btn m3-btn--tonal m3-btn--small q-resume-btn" data-item-id="${item.id}" title="${t('btn_item_resume', 'Продолжить')}">${t('btn_item_resume', 'Продолжить')}</button>
           ` : ''}
           ${item.status === 'done' ? `
-            <button type="button" class="m3-btn m3-btn--tonal m3-btn--small q-open-folder-btn md-ripple" data-folder="${item.out_dir}" title="${t('btn_item_folder', 'Папка')}">${t('btn_item_folder', 'Папка')}</button>
+            <button type="button" class="m3-btn m3-btn--outlined m3-btn--small q-open-folder-btn" data-folder="${item.out_dir}" title="${t('btn_item_folder', 'Папка')}">${t('btn_item_folder', 'Папка')}</button>
           ` : ''}
-          <button type="button" class="m3-icon-btn m3-icon-btn--small q-delete-btn md-ripple" data-item-id="${item.id}" title="${t('btn_item_delete', 'Удалить')}">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <button type="button" class="m3-icon-btn m3-icon-btn--small q-delete-btn" data-item-id="${item.id}" title="${t('btn_item_delete', 'Удалить')}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
       </div>
@@ -3628,10 +3607,12 @@ socket.on('queue_progress', (data) => {
   }
 
   if (data.status === 'merging') {
-    const badge = card.querySelector('.q-status-pill') || card.querySelector('.q-badge--status');
+    const badge = card.querySelector('.q-status-pill');
     if (badge) {
-      badge.textContent = 'Склейка FFmpeg';
-      badge.className = 'm3-badge m3-badge--primary q-status-pill';
+      badge.className = 'q-status-indicator q-status-indicator--primary q-status-pill';
+      const lbl = badge.querySelector('.q-status-label');
+      if (lbl) lbl.textContent = t('status_merging', 'FFmpeg');
+      else badge.textContent = t('status_merging', 'FFmpeg');
     }
   }
 });
@@ -3775,8 +3756,10 @@ renderQualityCards(currentMode);
 updateMode();
 handleUrlInputChange();
 
-// Initial fetch of Queue on application start
-fetchQueue();
+// Initial fetch of Queue on application start (skip during static preview mode)
+if (!new URLSearchParams(window.location.search).get('preview')) {
+  fetchQueue();
+}
 
 // Initialize UI Language
 applyLanguage(currentLanguage, false);
@@ -3793,39 +3776,100 @@ setTimeout(() => {
 function initPreviewMode() {
   const params = new URLSearchParams(window.location.search);
   const preview = params.get('preview');
+  const themeParam = params.get('theme');
+  if (themeParam === 'light' || themeParam === 'dark') {
+    applyThemeMode(themeParam, false);
+  }
   if (!preview) return;
   try {
     const lang = params.get('lang') || 'ru';
     applyLanguage(lang, false);
     const isEn = lang === 'en';
+    const previewTheme = (themeParam === 'light' || themeParam === 'dark') ? themeParam : 'dark';
 
-  const sampleThumb = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#14141e"/>
-      <stop offset="50%" stop-color="#1e1e2d"/>
-      <stop offset="100%" stop-color="#2a1b2d"/>
-    </linearGradient>
-    <linearGradient id="aurora" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ba1a1a" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.75"/>
-    </linearGradient>
-  </defs>
-  <rect width="640" height="360" fill="url(#bgGrad)"/>
-  <circle cx="320" cy="180" r="140" fill="url(#aurora)" filter="blur(20px)"/>
-  <path d="M 0 240 Q 180 180 340 220 T 640 180 L 640 360 L 0 360 Z" fill="#0f0f15" opacity="0.9"/>
-  <polygon points="295,150 365,180 295,210" fill="#ffffff" opacity="0.95"/>
-  <rect x="24" y="24" width="92" height="28" rx="6" fill="#ba1a1a"/>
-  <text x="70" y="43" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-weight="700" font-size="13" text-anchor="middle">4K 60FPS</text>
-  <rect x="124" y="24" width="56" height="28" rx="6" fill="rgba(255,255,255,0.15)"/>
-  <text x="152" y="43" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-weight="700" font-size="13" text-anchor="middle">HDR</text>
-</svg>
-`);
+    const makeFrameSvg = (svgBody) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">${svgBody}</svg>`
+    );
+
+    // Clean, text-free cinematic 16:9 frames for realistic showcase previews
+    const thumbCostaRica = makeFrameSvg(`
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a2c2e"/>
+          <stop offset="55%" stop-color="#3a5a4e"/>
+          <stop offset="100%" stop-color="#c48a52"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#sky)"/>
+      <circle cx="468" cy="142" r="42" fill="#f3c98b" opacity="0.72"/>
+      <path d="M0 245 Q130 165 280 218 T640 190 L640 360 L0 360 Z" fill="#182b25"/>
+      <path d="M0 285 Q190 220 390 265 T640 240 L640 360 L0 360 Z" fill="#0f1c18"/>
+    `);
+
+    const thumbInterstellar = makeFrameSvg(`
+      <defs>
+        <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0b0e14"/>
+          <stop offset="65%" stop-color="#17202b"/>
+          <stop offset="100%" stop-color="#2b3847"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#space)"/>
+      <circle cx="320" cy="430" r="270" fill="#0d1117" stroke="#c8d6e5" stroke-width="3" opacity="0.85"/>
+      <ellipse cx="320" cy="176" rx="190" ry="26" fill="none" stroke="#d4b07c" stroke-width="2" opacity="0.65"/>
+      <circle cx="148" cy="84" r="1.5" fill="#e2e8f0" opacity="0.8"/>
+      <circle cx="496" cy="68" r="1.5" fill="#e2e8f0" opacity="0.7"/>
+      <circle cx="536" cy="130" r="1" fill="#e2e8f0" opacity="0.6"/>
+    `);
+
+    const thumbZimmer = makeFrameSvg(`
+      <defs>
+        <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#14110f"/>
+          <stop offset="60%" stop-color="#2d2016"/>
+          <stop offset="100%" stop-color="#171310"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#hall)"/>
+      <polygon points="180,0 260,360 110,360" fill="#d99b43" opacity="0.16"/>
+      <polygon points="460,0 530,360 380,360" fill="#d99b43" opacity="0.14"/>
+      <rect x="0" y="270" width="640" height="90" fill="#0e0c0a"/>
+      <circle cx="320" cy="180" r="36" fill="#e2a854" opacity="0.22"/>
+    `);
+
+    const thumbCyberpunk = makeFrameSvg(`
+      <defs>
+        <linearGradient id="city" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#161920"/>
+          <stop offset="65%" stop-color="#292429"/>
+          <stop offset="100%" stop-color="#131418"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#city)"/>
+      <rect x="48" y="130" width="76" height="230" fill="#101216"/>
+      <rect x="148" y="88" width="96" height="272" fill="#14161c"/>
+      <rect x="272" y="114" width="110" height="246" fill="#0f1115"/>
+      <rect x="412" y="72" width="88" height="288" fill="#151820"/>
+      <rect x="524" y="140" width="82" height="220" fill="#101217"/>
+      <rect x="172" y="120" width="48" height="4" fill="#d15b4b" opacity="0.75"/>
+      <rect x="434" y="102" width="42" height="4" fill="#6aa6b8" opacity="0.7"/>
+    `);
+
+    const thumbArctic = makeFrameSvg(`
+      <defs>
+        <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22303c"/>
+          <stop offset="55%" stop-color="#5d788c"/>
+          <stop offset="100%" stop-color="#9cb2c2"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#ice)"/>
+      <polygon points="0,255 150,155 290,235 450,145 640,230 640,360 0,360" fill="#2c3e4d"/>
+      <polygon points="0,285 210,210 380,270 530,225 640,265 640,360 0,360" fill="#18242e"/>
+    `);
 
   if (preview === 'hero' || preview === 'trim') {
-    applyThemeMode('dark', false);
+    applyThemeMode(previewTheme, false);
     applyMonetPalette('crimson', false);
 
     // Cancel debounce probe
@@ -3845,14 +3889,14 @@ function initPreviewMode() {
     currentUrl = 'https://www.youtube.com/watch?v=WCtJ_EZQQBM';
     currentTitle = 'Costa Rica in 4K 60fps HDR (Ultra HD)';
     currentUploader = 'Jacob + Katie Schwarz';
-    currentThumbnailUrl = sampleThumb;
+    currentThumbnailUrl = thumbCostaRica;
     currentDuration = '05:14';
     currentDurationSec = 314;
     currentEstimatedSize = 1488977920;
 
-    setProbeBtnState('success', isEn ? 'Found!' : 'Найдено!');
+    setProbeBtnState('idle', t('btn_probe', isEn ? 'Inspect stream' : 'Найти видео'));
 
-    if (trackThumb) trackThumb.src = sampleThumb;
+    if (trackThumb) trackThumb.src = thumbCostaRica;
     if (trackTitle) trackTitle.textContent = currentTitle;
     if (trackUploader) trackUploader.textContent = currentUploader;
     if (trackDuration) trackDuration.textContent = currentDuration;
@@ -3861,7 +3905,7 @@ function initPreviewMode() {
       trackViews.hidden = false;
     }
     if (trackDate) {
-      trackDate.textContent = isEn ? 'Oct 14, 2023' : '14 окт. 2023 г.';
+      trackDate.textContent = isEn ? 'Oct 14, 2023' : '14 окт. 2023';
       trackDate.hidden = false;
     }
 
@@ -3889,26 +3933,27 @@ function initPreviewMode() {
 
     // Fill Audio Tracks
     availableAudioTracks = [
-      { title: isEn ? 'English (Original Audio)' : 'English (Оригинал)', formats: [{ format_id: '251', label: 'Opus 160 kbps', size_h: '6.2 MB' }] },
-      { title: isEn ? 'Russian (Full Dub)' : 'Русский (Полный дубляж)', formats: [{ format_id: '251-ru', label: 'Opus 160 kbps', size_h: '6.1 MB' }] },
-      { title: isEn ? 'Spanish (Official Dub)' : 'Español (Doblaje oficial)', formats: [{ format_id: '251-es', label: 'Opus 160 kbps', size_h: '6.0 MB' }] }
+      { title: isEn ? 'English (Original)' : 'English (Оригинал)', formats: [{ format_id: '251', label: 'Opus 160 kbps', size_h: '6.2 MB' }] },
+      { title: isEn ? 'Russian (Dub)' : 'Русский (Дубляж)', formats: [{ format_id: '251-ru', label: 'Opus 160 kbps', size_h: '6.1 MB' }] },
+      { title: isEn ? 'Spanish (Dub)' : 'Español (Doblaje)', formats: [{ format_id: '251-es', label: 'Opus 160 kbps', size_h: '6.0 MB' }] }
     ];
     if (audioTrackWrap) audioTrackWrap.hidden = false;
-    if (audioTrackBadge) audioTrackBadge.textContent = isEn ? '3 audio dubs' : '3 дубляжа';
+    if (audioTrackBadge) audioTrackBadge.textContent = isEn ? '3 audio dubs' : '3 дорожки';
     if (audioTrackSelect) {
       audioTrackSelect.innerHTML = '';
-      availableAudioTracks.forEach((t, i) => {
+      availableAudioTracks.forEach((tr, i) => {
         const opt = document.createElement('option');
         opt.value = i;
-        opt.textContent = t.title;
+        opt.textContent = tr.title;
         audioTrackSelect.appendChild(opt);
       });
       updateCustomDropdown(audioTrackSelect);
     }
 
-    fillSelect(audioSelect, [{ format_id: '251', label: isEn ? 'Opus 160 kbps (High Quality)' : 'Opus 160 kbps (Высокое качество)', size_h: '6.2 MB' }], (f) => `${f.label} · ${f.size_h}`);
+    fillSelect(audioSelect, [{ format_id: '251', label: isEn ? 'Opus 160 kbps' : 'Opus 160 kbps', size_h: '6.2 MB' }], (f) => `${f.label} · ${f.size_h}`);
 
     updateSimpleQualityDropdown('both');
+    updateMode();
 
     if (preview === 'trim') {
       const trimDrawer = $('trim-drawer');
@@ -3931,7 +3976,7 @@ function initPreviewMode() {
       updateTrimSliderUI();
     }
   } else if (preview === 'queue') {
-    applyThemeMode('dark', false);
+    applyThemeMode(previewTheme, false);
     applyMonetPalette('crimson', false);
     switchTab('queue');
     fetchQueue = async () => {};
@@ -3955,7 +4000,7 @@ function initPreviewMode() {
           duration: '04:18',
           filename: 'Interstellar_Docking_Scene_4K.mp4',
           priority: 'high',
-          thumbnail: sampleThumb
+          thumbnail: thumbInterstellar
         },
         {
           id: 'preview-2',
@@ -3967,13 +4012,13 @@ function initPreviewMode() {
           downloaded: '',
           total: '',
           eta: '',
-          stage_text: isEn ? 'Muxing with FFmpeg…' : 'Сведение через FFmpeg...',
+          stage_text: isEn ? 'Muxing with FFmpeg…' : 'Сведение через FFmpeg…',
           mode: 'audio',
           audio_codec: 'flac',
           duration: '07:22',
           filename: 'Hans_Zimmer_Live_Prague.flac',
           priority: 'normal',
-          thumbnail: sampleThumb
+          thumbnail: thumbZimmer
         },
         {
           id: 'preview-3',
@@ -3990,7 +4035,7 @@ function initPreviewMode() {
           duration: '03:45',
           filename: 'Cyberpunk_Phantom_Liberty_8K.mp4',
           priority: 'normal',
-          thumbnail: sampleThumb
+          thumbnail: thumbCyberpunk
         },
         {
           id: 'preview-4',
@@ -4007,16 +4052,15 @@ function initPreviewMode() {
           duration: '09:12',
           filename: 'Frozen_Planet_II_High_Arctic.mkv',
           priority: 'low',
-          thumbnail: sampleThumb
+          thumbnail: thumbArctic
         }
       ]
     };
 
     renderQueue(mockData);
     setTimeout(() => renderQueue(mockData), 200);
-    setTimeout(() => renderQueue(mockData), 600);
   } else if (preview === 'settings') {
-    applyThemeMode('dark', false);
+    applyThemeMode(previewTheme, false);
     applyMonetPalette('crimson', false);
     switchTab('settings');
   }
